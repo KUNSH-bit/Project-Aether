@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(ProjectAether LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(ProjectAether
+
+    src/main.cpp
+
+    src/math/Vec3.cpp
+
+    src/physics/CelestialBody.cpp
+    src/physics/Gravity.cpp
+
+)
+
+target_include_directories(ProjectAether
+    PRIVATE include
+)

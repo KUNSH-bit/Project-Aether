@@ -1,0 +1,19 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/ProjectAether.dir/src/main.cpp.obj"
+  "CMakeFiles/ProjectAether.dir/src/main.cpp.obj.d"
+  "CMakeFiles/ProjectAether.dir/src/math/Vec3.cpp.obj"
+  "CMakeFiles/ProjectAether.dir/src/math/Vec3.cpp.obj.d"
+  "CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj"
+  "CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj.d"
+  "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj"
+  "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj.d"
+  "ProjectAether.exe"
+  "ProjectAether.exe.manifest"
+  "ProjectAether.pdb"
+  "libProjectAether.dll.a"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/ProjectAether.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()
