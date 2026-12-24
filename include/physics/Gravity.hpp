@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <stdexcept>
 
 #include "math/Vec3.hpp"
 #include "physics/CelestialBody.hpp"
@@ -10,4 +11,6 @@ namespace Physics {
     constexpr double Softening = 0.01;
 
     std::vector<Vec3> calcAcc(const std::vector<CelBody>& bodies);
+
+    void eulerStep(std::vector<CelBody> &bodies, double dt);
 }

@@ -21,4 +21,17 @@ namespace Physics{
         }
         return accelerations;
     }
+
+    void eulerStep(std::vector<CelBody>& bodies, double dt){
+      if (dt <= 0.0) {
+        throw std::invalid_argument("Timestep must be positive");
+      }
+
+      auto accelerations = calcAcc(bodies);
+      for(std::size_t i=0; i<bodies.size(); i++){
+        bodies[i].acceleration = accelerations[i];
+        bodies[i].position += bodies[i].velocity * dt;
+        bodies[i].velocity += accelerations[i] * dt;
+      }
+    }
 }
