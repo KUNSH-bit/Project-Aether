@@ -4,7 +4,7 @@
 
 namespace Physics{
     std::vector<Vec3>
-    calculateAccelerations(const std::vector<CelBody> &bodies){
+    calcAcc(const std::vector<CelBody> &bodies){
         const std::size_t bodyCount = bodies.size();
         std::vector<Vec3> accelerations(bodyCount);
         for(std::size_t i=0; i<bodyCount; i++){
