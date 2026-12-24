@@ -1,0 +1,26 @@
+OrbitWorks/
+│
+├── CMakeLists.txt
+│
+├── include/
+│   ├── math/
+│   │   └── Vec3.hpp
+│   │
+│   ├── physics/
+│   │   ├── CelestialBody.hpp
+│   │   └── Gravity.hpp
+│   │
+│   └── simulation/
+│       └── Simulation.hpp
+│
+├── src/
+│   ├── main.cpp
+│   ├── math/
+│   │   └── Vec3.cpp
+│   ├── physics/
+│   │   ├── CelestialBody.cpp
+│   │   └── Gravity.cpp
+│   └── simulation/
+│       └── Simulation.cpp
+│
+└── tests/
