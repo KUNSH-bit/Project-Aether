@@ -1,4 +1,4 @@
-
+#include <iomanip>
 #include <iostream>
 #include <vector>
 
@@ -29,5 +29,17 @@ int main() {
               << '\n';
   }
 
-  return 0;
+
+  //testing integration with eulerStep
+  double dt = 0.01;
+  constexpr int steps = 1000;
+
+  for (int step = 0; step < steps; step++) {
+    Physics::eulerStep(bodies, dt);
+  }
+  std::cout << std::fixed << std::setprecision(6);
+  std::cout << "After " << steps << " steps (dt = " << dt << "):\n";
+  for (const auto &body : bodies) {
+    std::cout << body.name << " | pos: " << body.position << " | vel: " << body.velocity << '\n';
+  }
 }
