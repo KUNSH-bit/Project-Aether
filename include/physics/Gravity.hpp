@@ -2,6 +2,8 @@
 
 #include <vector>
 #include <stdexcept>
+#include <utility>
+#include <cstddef>
 
 #include "math/Vec3.hpp"
 #include "physics/CelestialBody.hpp"
@@ -17,4 +19,8 @@ namespace Physics {
     void velocityVerletStep(std::vector<CelBody> &bodies, double dt);
 
     double totalEnergy(const std::vector<CelBody> &bodies);
+
+    using Collision = std::pair<std::size_t, std::size_t>;
+
+    std::vector<Collision> detectCollisions(const std::vector<CelBody> &bodies);
 }

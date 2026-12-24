@@ -81,4 +81,23 @@ namespace Physics{
 
       return kinetic + potential;
     }
+
+    std::vector<Collision>
+    detectCollisions(const std::vector<CelBody> &bodies) {
+      std::vector<Collision> collisions;
+
+      for (std::size_t i = 0; i < bodies.size(); ++i) {
+        for (std::size_t j = i + 1; j < bodies.size(); ++j) {
+          Vec3 displacement = bodies[j].position - bodies[i].position;
+
+          double combinedRadius = bodies[i].radius + bodies[j].radius;
+
+          if (displacement.lengthSquared() <= combinedRadius * combinedRadius) {
+            collisions.emplace_back(i, j);
+          }
+        }
+      }
+
+      return collisions;
+    }
 }
