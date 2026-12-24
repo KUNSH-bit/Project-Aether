@@ -1,0 +1,13 @@
+#pragma once
+
+#include <vector>
+
+#include "math/Vec3.hpp"
+#include "physics/CelestialBody.hpp"
+
+namespace Physics {
+    constexpr double Gravitational_Constant = 1.0;
+    constexpr double Softening = 0.01;
+
+    std::vector<Vec3> calcAcc(const std::vector<CelBody>& bodies);
+}
