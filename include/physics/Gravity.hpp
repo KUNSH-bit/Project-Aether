@@ -13,4 +13,6 @@ namespace Physics {
     std::vector<Vec3> calcAcc(const std::vector<CelBody>& bodies);
 
     void eulerStep(std::vector<CelBody> &bodies, double dt);
+
+    void velocityVerletStep(std::vector<CelBody> &bodies, double dt);
 }

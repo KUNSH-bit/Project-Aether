@@ -1,4 +1,5 @@
 #include <cmath>
+#include <stdexcept>
 
 #include "physics/Gravity.hpp"
 
@@ -32,6 +33,31 @@ namespace Physics{
         bodies[i].acceleration = accelerations[i];
         bodies[i].position += bodies[i].velocity * dt;
         bodies[i].velocity += accelerations[i] * dt;
+      }
+    }
+
+    void velocityVerletStep(std::vector<CelBody> &bodies, double dt) {
+
+      if (dt <= 0.0) {
+        throw std::invalid_argument("Timestep must be positive");
+      }
+
+      auto oldAccelerations = calcAcc(bodies);
+
+      for (std::size_t i = 0; i < bodies.size(); i++) {
+
+        bodies[i].position +=
+            bodies[i].velocity * dt + oldAccelerations[i] * (0.5 * dt * dt);
+      }
+
+      auto newAccelerations = calcAcc(bodies);
+
+      for (std::size_t i = 0; i < bodies.size(); i++) {
+
+        bodies[i].velocity +=
+            (oldAccelerations[i] + newAccelerations[i]) * (0.5 * dt);
+
+        bodies[i].acceleration = newAccelerations[i];
       }
     }
 }

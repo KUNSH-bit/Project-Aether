@@ -30,12 +30,12 @@ int main() {
   }
 
 
-  //testing integration with eulerStep
+  //testing integration with Verlet method
   double dt = 0.01;
   constexpr int steps = 1000;
 
   for (int step = 0; step < steps; step++) {
-    Physics::eulerStep(bodies, dt);
+    Physics::velocityVerletStep(bodies, dt);
   }
   std::cout << std::fixed << std::setprecision(6);
   std::cout << "After " << steps << " steps (dt = " << dt << "):\n";
