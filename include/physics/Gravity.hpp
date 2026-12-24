@@ -15,4 +15,6 @@ namespace Physics {
     void eulerStep(std::vector<CelBody> &bodies, double dt);
 
     void velocityVerletStep(std::vector<CelBody> &bodies, double dt);
+
+    double totalEnergy(const std::vector<CelBody> &bodies);
 }

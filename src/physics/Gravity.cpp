@@ -60,4 +60,25 @@ namespace Physics{
         bodies[i].acceleration = newAccelerations[i];
       }
     }
+
+    double totalEnergy(const std::vector<CelBody> &bodies) {
+      double kinetic = 0.0;
+      double potential = 0.0;
+
+      for (std::size_t i = 0; i < bodies.size(); ++i) {
+        kinetic += 0.5 * bodies[i].mass * bodies[i].velocity.lengthSquared();
+
+        for (std::size_t j = i + 1; j < bodies.size(); ++j) {
+          Vec3 displacement = bodies[j].position - bodies[i].position;
+
+          double distance =
+              std::sqrt(displacement.lengthSquared() + Softening * Softening);
+
+          potential -= Gravitational_Constant * bodies[i].mass *
+                       bodies[j].mass / distance;
+        }
+      }
+
+      return kinetic + potential;
+    }
 }
