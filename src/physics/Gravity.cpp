@@ -1,6 +1,6 @@
 #include <cmath>
 
-#include "Gravity.hpp"
+#include "physics/Gravity.hpp"
 
 namespace Physics{
     std::vector<Vec3>
