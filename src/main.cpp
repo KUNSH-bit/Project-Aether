@@ -1,3 +1,4 @@
+#include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <vector>
@@ -6,7 +7,6 @@
 #include "physics/Gravity.hpp"
 
 int main() {
-
   std::vector<CelBody> bodies;
 
   // Star
@@ -24,22 +24,37 @@ int main() {
   auto accelerations = Physics::calcAcc(bodies);
 
   for (std::size_t i = 0; i < bodies.size(); i++) {
-
     std::cout << bodies[i].name << " acceleration: " << accelerations[i]
               << '\n';
   }
 
+  auto eulerBodies = bodies;
+  auto verletBodies = bodies;
 
-  //testing integration with Verlet method
-  double dt = 0.01;
-  constexpr int steps = 1000;
+  constexpr double dt = 0.01;
+  constexpr int steps = 10000;
 
-  for (int step = 0; step < steps; step++) {
-    Physics::velocityVerletStep(bodies, dt);
+  const double initialEnergy = Physics::totalEnergy(bodies);
+
+  for (int step = 0; step < steps; ++step) {
+    Physics::eulerStep(eulerBodies, dt);
+    Physics::velocityVerletStep(verletBodies, dt);
   }
-  std::cout << std::fixed << std::setprecision(6);
-  std::cout << "After " << steps << " steps (dt = " << dt << "):\n";
-  for (const auto &body : bodies) {
-    std::cout << body.name << " | pos: " << body.position << " | vel: " << body.velocity << '\n';
-  }
+
+  const double eulerEnergy = Physics::totalEnergy(eulerBodies);
+  const double verletEnergy = Physics::totalEnergy(verletBodies);
+
+  std::cout << std::scientific << std::setprecision(10);
+
+  std::cout << "Initial energy: " << initialEnergy << '\n';
+  std::cout << "Euler energy:   " << eulerEnergy << '\n';
+  std::cout << "Verlet energy:  " << verletEnergy << '\n';
+
+  std::cout << "Euler relative drift: "
+            << std::abs((eulerEnergy - initialEnergy) / initialEnergy) << '\n';
+
+  std::cout << "Verlet relative drift: "
+            << std::abs((verletEnergy - initialEnergy) / initialEnergy) << '\n';
+
+  return 0;
 }
