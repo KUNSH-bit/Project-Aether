@@ -56,5 +56,19 @@ int main() {
   std::cout << "Verlet relative drift: "
             << std::abs((verletEnergy - initialEnergy) / initialEnergy) << '\n';
 
-  return 0;
+  std::vector<CelBody> testBodies;
+
+  testBodies.emplace_back(0, "Body A", 10.0, 2.0, Vec3(0, 0, 0), Vec3());
+
+  testBodies.emplace_back(1, "Body B", 5.0, 3.0, Vec3(4, 0, 0), Vec3());
+
+  testBodies.emplace_back(2, "Body C", 1.0, 1.0, Vec3(20, 0, 0), Vec3());
+
+  auto collisions = Physics::detectCollisions(testBodies);
+
+  for (const auto &[i, j] : collisions) {
+    std::cout << testBodies[i].name << " collided with " << testBodies[j].name
+              << '\n';
+  }
+
 }

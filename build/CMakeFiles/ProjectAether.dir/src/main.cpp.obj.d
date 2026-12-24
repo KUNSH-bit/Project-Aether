@@ -194,4 +194,7 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/math/Vec3.hpp \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/Gravity.hpp
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/Gravity.hpp \
+ C:/msys64/ucrt64/include/c++/16.2.0/utility \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_relops.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/intcmp.h
