@@ -1,6 +1,6 @@
 #pragma once
 
-#include <stdexcept>
+#include <cstddef>
 #include <vector>
 
 #include "physics/CelestialBody.hpp"
@@ -10,15 +10,25 @@ using namespace std;
 class Simulation {
 private:
   vector<CelBody> bodies;
+
   double elapsedTime = 0.0;
   double timeStep = 0.01;
+  double accumulator = 0.0;
+  double droppedTime = 0.0;
+
   bool paused = false;
+
+  static constexpr double MaxFrameDelta = 0.25;
+  static constexpr std::size_t MaxSubstepsPerFrame = 8;
+
+  void simulateOneStep();
 
 public:
   explicit Simulation(double timeStep = 0.01);
 
   void addBody(const CelBody &body);
   void step();
+  std::size_t update(double frameDelta);
 
   void pause();
   void resume();
@@ -27,6 +37,9 @@ public:
   bool isPaused() const;
   double getElapsedTime() const;
   double getTimeStep() const;
+  double getAccumulator() const;
+  double getDroppedTime() const;
+  double getInterpolationAlpha() const;
 
   void setTimeStep(double dt);
   const vector<CelBody> &getBodies() const;
