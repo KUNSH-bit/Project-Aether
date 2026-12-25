@@ -7,6 +7,18 @@
 
 using namespace std;
 
+struct SimulationSnapshot {
+  std::vector<CelBody> bodies;
+
+  double elapsedTime;
+  double timeStep;
+  double accumulator;
+  double droppedTime;
+  double timeScale;
+
+  bool paused;
+};
+
 class Simulation {
 private:
   vector<CelBody> bodies;
@@ -15,6 +27,7 @@ private:
   double timeStep = 0.01;
   double accumulator = 0.0;
   double droppedTime = 0.0;
+  double timeScale = 1.0;
 
   bool paused = false;
 
@@ -40,7 +53,12 @@ public:
   double getAccumulator() const;
   double getDroppedTime() const;
   double getInterpolationAlpha() const;
+  double getTimeScale() const;
 
   void setTimeStep(double dt);
+  void setTimeScale(double scale);
   const vector<CelBody> &getBodies() const;
+
+  SimulationSnapshot createSnapshot() const;
+  void restoreSnapshot(const SimulationSnapshot &snapshot);
 };

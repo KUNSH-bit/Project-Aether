@@ -28,30 +28,34 @@ std::size_t Simulation::update(double frameDelta) {
     throw std::invalid_argument("Frame delta must be finite and non-negative");
   }
 
-  if (paused) {
+  if (paused || timeScale == 0.0) {
     return 0;
   }
 
-  // Prevent extremely large frame delays.
-  const double acceptedFrameDelta = std::min(frameDelta, MaxFrameDelta);
+  // Convert real frame time into simulation time.
+  const double scaledDelta = frameDelta * timeScale;
 
-  droppedTime += frameDelta - acceptedFrameDelta;
+  if (!std::isfinite(scaledDelta)) {
+    throw std::overflow_error("Scaled frame delta is too large");
+  }
 
-  // Accumulate real frame time.
-  accumulator += acceptedFrameDelta;
+  // Limit how much time one frame can contribute.
+  const double acceptedDelta = std::min(scaledDelta, MaxFrameDelta);
+
+  droppedTime += scaledDelta - acceptedDelta;
+
+  accumulator += acceptedDelta;
 
   std::size_t stepsExecuted = 0;
 
   constexpr double epsilon = 1e-12;
 
-  // Run fixed-size physics steps.
   while (accumulator + epsilon >= timeStep &&
          stepsExecuted < MaxSubstepsPerFrame) {
     simulateOneStep();
 
     accumulator -= timeStep;
 
-    // Correct tiny negative floating-point errors.
     if (accumulator < 0.0 && accumulator > -epsilon) {
       accumulator = 0.0;
     }
@@ -59,10 +63,9 @@ std::size_t Simulation::update(double frameDelta) {
     ++stepsExecuted;
   }
 
-  // Drop excess whole steps if we're still overloaded.
+  // Prevent a spiral of death if the simulation cannot catch up.
   if (stepsExecuted == MaxSubstepsPerFrame &&
       accumulator + epsilon >= timeStep) {
-
     double remainder = std::fmod(accumulator, timeStep);
 
     droppedTime += accumulator - remainder;
@@ -71,6 +74,8 @@ std::size_t Simulation::update(double frameDelta) {
 
   return stepsExecuted;
 }
+
+// Pause controls.
 
 void Simulation::pause() {
   paused = true;
@@ -89,6 +94,8 @@ void Simulation::togglePause() {
 
 bool Simulation::isPaused() const { return paused; }
 
+// Getters.
+
 double Simulation::getElapsedTime() const { return elapsedTime; }
 
 double Simulation::getTimeStep() const { return timeStep; }
@@ -98,8 +105,14 @@ double Simulation::getAccumulator() const { return accumulator; }
 double Simulation::getDroppedTime() const { return droppedTime; }
 
 double Simulation::getInterpolationAlpha() const {
-  return accumulator / timeStep;
+  return std::clamp(accumulator / timeStep, 0.0, 1.0);
 }
+
+double Simulation::getTimeScale() const { return timeScale; }
+
+const std::vector<CelBody> &Simulation::getBodies() const { return bodies; }
+
+// Runtime settings.
 
 void Simulation::setTimeStep(double dt) {
   if (!std::isfinite(dt) || dt <= 0.0) {
@@ -107,8 +120,41 @@ void Simulation::setTimeStep(double dt) {
   }
 
   timeStep = dt;
-
   accumulator = 0.0;
 }
 
-const std::vector<CelBody> &Simulation::getBodies() const { return bodies; }
+void Simulation::setTimeScale(double scale) {
+  if (!std::isfinite(scale) || scale < 0.0) {
+    throw std::invalid_argument("Time scale must be finite and non-negative");
+  }
+
+  timeScale = scale;
+}
+
+// Snapshot functionality.
+
+SimulationSnapshot Simulation::createSnapshot() const {
+  return {bodies,      elapsedTime, timeStep, accumulator,
+          droppedTime, timeScale,   paused};
+}
+
+void Simulation::restoreSnapshot(const SimulationSnapshot &snapshot) {
+  if (!std::isfinite(snapshot.timeStep) || snapshot.timeStep <= 0.0 ||
+      !std::isfinite(snapshot.elapsedTime) || snapshot.elapsedTime < 0.0 ||
+      !std::isfinite(snapshot.accumulator) || snapshot.accumulator < 0.0 ||
+      snapshot.accumulator >= snapshot.timeStep ||
+      !std::isfinite(snapshot.droppedTime) || snapshot.droppedTime < 0.0 ||
+      !std::isfinite(snapshot.timeScale) || snapshot.timeScale < 0.0) {
+    throw std::invalid_argument("Invalid simulation snapshot");
+  }
+
+  bodies = snapshot.bodies;
+
+  elapsedTime = snapshot.elapsedTime;
+  timeStep = snapshot.timeStep;
+  accumulator = snapshot.accumulator;
+  droppedTime = snapshot.droppedTime;
+  timeScale = snapshot.timeScale;
+
+  paused = snapshot.paused;
+}
