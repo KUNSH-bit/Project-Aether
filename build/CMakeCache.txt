@@ -225,6 +225,12 @@ ProjectAether_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 ProjectAether_SOURCE_DIR:STATIC=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether
 
+//The directory containing a CMake configuration file for SFML.
+SFML_DIR:PATH=C:/msys64/ucrt64/lib/cmake/SFML
+
+//Path to a file.
+SFML_DOC_DIR:PATH=SFML_DOC_DIR-NOTFOUND
+
 
 ########################
 # INTERNAL cache entries

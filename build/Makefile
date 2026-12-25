@@ -232,6 +232,30 @@ src/physics/Gravity.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.s
 .PHONY : src/physics/Gravity.cpp.s
 
+src/rendering/Renderer.obj: src/rendering/Renderer.cpp.obj
+.PHONY : src/rendering/Renderer.obj
+
+# target to build an object file
+src/rendering/Renderer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj
+.PHONY : src/rendering/Renderer.cpp.obj
+
+src/rendering/Renderer.i: src/rendering/Renderer.cpp.i
+.PHONY : src/rendering/Renderer.i
+
+# target to preprocess a source file
+src/rendering/Renderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.i
+.PHONY : src/rendering/Renderer.cpp.i
+
+src/rendering/Renderer.s: src/rendering/Renderer.cpp.s
+.PHONY : src/rendering/Renderer.s
+
+# target to generate assembly for a file
+src/rendering/Renderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.s
+.PHONY : src/rendering/Renderer.cpp.s
+
 src/simulation/SceneFactory.obj: src/simulation/SceneFactory.cpp.obj
 .PHONY : src/simulation/SceneFactory.obj
 
@@ -301,6 +325,9 @@ help:
 	@echo ... src/physics/Gravity.obj
 	@echo ... src/physics/Gravity.i
 	@echo ... src/physics/Gravity.s
+	@echo ... src/rendering/Renderer.obj
+	@echo ... src/rendering/Renderer.i
+	@echo ... src/rendering/Renderer.s
 	@echo ... src/simulation/SceneFactory.obj
 	@echo ... src/simulation/SceneFactory.i
 	@echo ... src/simulation/SceneFactory.s

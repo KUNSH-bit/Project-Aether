@@ -36,6 +36,14 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.5.2/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.5.2/CMakeRCCompiler.cmake"
   "CMakeFiles/4.5.2/CMakeSystem.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLConfig.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLConfigVersion.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLGraphicsSharedTargets-release.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLGraphicsSharedTargets.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLSystemSharedTargets-release.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLSystemSharedTargets.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLWindowSharedTargets-release.cmake"
+  "C:/msys64/ucrt64/lib/cmake/SFML/SFMLWindowSharedTargets.cmake"
   )
 
 # The corresponding makefile is:

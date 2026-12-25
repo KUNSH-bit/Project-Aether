@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj"
   "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj.d"
+  "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj"
+  "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj"
   "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj"

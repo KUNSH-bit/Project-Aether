@@ -18,8 +18,18 @@ add_executable(ProjectAether
     src/simulation/Simulation.cpp
     src/simulation/SceneFactory.cpp
 
+    src/rendering/Renderer.cpp
+
 )
 
 target_include_directories(ProjectAether
     PRIVATE include
+)
+
+find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
+
+target_link_libraries(ProjectAether PRIVATE
+    SFML::Graphics
+    SFML::Window
+    SFML::System
 )

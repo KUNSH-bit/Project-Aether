@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/math/Vec3.cpp" "CMakeFiles/ProjectAether.dir/src/math/Vec3.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/math/Vec3.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/physics/CelestialBody.cpp" "CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/physics/Gravity.cpp" "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj.d"
+  "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/rendering/Renderer.cpp" "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/simulation/SceneFactory.cpp" "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/simulation/Simulation.cpp" "CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj.d"
   )
