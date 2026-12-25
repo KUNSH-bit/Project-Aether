@@ -17,6 +17,6 @@ class Renderer {
                  unsigned int height=720);
 
         bool isOpen() const;
-        void processEvents();
+        void processEvents(Simulation &simulation);
         void render(const Simulation &simulation);
 };

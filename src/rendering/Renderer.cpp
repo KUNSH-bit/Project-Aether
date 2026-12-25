@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <string>
 
+#include "simulation/Simulation.hpp"
+
 Renderer::Renderer(unsigned int width, unsigned int height)
     : window(sf::VideoMode({width, height}), "Project Aether"),
       cameraPosition(0.0f, 0.0f), pixelsPerUnit(3.0f) {
@@ -11,10 +13,45 @@ Renderer::Renderer(unsigned int width, unsigned int height)
 
 bool Renderer::isOpen() const { return window.isOpen(); }
 
-void Renderer::processEvents() {
+void Renderer::processEvents(Simulation &simulation) {
   while (const auto event = window.pollEvent()) {
     if (event->is<sf::Event::Closed>()) {
       window.close();
+    } else if (const auto *key = event->getIf<sf::Event::KeyPressed>()) {
+      using K = sf::Keyboard::Key;
+      const double currentScale = simulation.getTimeScale();
+
+      switch (key->code) {
+      case K::Space:
+        simulation.togglePause();
+        break;
+      case K::Equal:
+      case K::Add:
+        simulation.setTimeScale(std::min(currentScale * 2.0, 64.0));
+        break;
+      case K::Hyphen:
+      case K::Subtract:
+        simulation.setTimeScale(std::max(currentScale * 0.5, 0.125));
+        break;
+      case K::Num0:
+        simulation.setTimeScale(0.0);
+        break;
+      case K::Num1:
+      case K::R:
+        simulation.setTimeScale(1.0);
+        break;
+      case K::Num2:
+        simulation.setTimeScale(2.0);
+        break;
+      case K::Num3:
+        simulation.setTimeScale(4.0);
+        break;
+      case K::Num4:
+        simulation.setTimeScale(8.0);
+        break;
+      default:
+        break;
+      }
     }
   }
 }
@@ -42,7 +79,6 @@ void Renderer::drawBody(const CelBody &body) {
   sf::CircleShape shape(visualRadius, 48);
 
   shape.setOrigin({visualRadius, visualRadius});
-
   shape.setPosition(screenPosition);
 
   // Give massive bodies a star-like appearance.
