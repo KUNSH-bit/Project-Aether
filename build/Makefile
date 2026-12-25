@@ -232,6 +232,30 @@ src/physics/Gravity.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.s
 .PHONY : src/physics/Gravity.cpp.s
 
+src/simulation/Simulation.obj: src/simulation/Simulation.cpp.obj
+.PHONY : src/simulation/Simulation.obj
+
+# target to build an object file
+src/simulation/Simulation.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj
+.PHONY : src/simulation/Simulation.cpp.obj
+
+src/simulation/Simulation.i: src/simulation/Simulation.cpp.i
+.PHONY : src/simulation/Simulation.i
+
+# target to preprocess a source file
+src/simulation/Simulation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.i
+.PHONY : src/simulation/Simulation.cpp.i
+
+src/simulation/Simulation.s: src/simulation/Simulation.cpp.s
+.PHONY : src/simulation/Simulation.s
+
+# target to generate assembly for a file
+src/simulation/Simulation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.s
+.PHONY : src/simulation/Simulation.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -253,6 +277,9 @@ help:
 	@echo ... src/physics/Gravity.obj
 	@echo ... src/physics/Gravity.i
 	@echo ... src/physics/Gravity.s
+	@echo ... src/simulation/Simulation.obj
+	@echo ... src/simulation/Simulation.i
+	@echo ... src/simulation/Simulation.s
 .PHONY : help
 
 

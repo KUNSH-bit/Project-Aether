@@ -15,6 +15,8 @@ add_executable(ProjectAether
     src/physics/CelestialBody.cpp
     src/physics/Gravity.cpp
 
+    src/simulation/Simulation.cpp
+
 )
 
 target_include_directories(ProjectAether
