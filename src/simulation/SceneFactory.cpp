@@ -10,7 +10,7 @@ std::vector<CelBody> createScene(ScenePreset preset) {
   case ScenePreset::StarterSystem: {
     bodies.emplace_back(0, "Star", 1000.0, 5.0, Vec3(0, 0, 0), Vec3(0, 0, 0));
     bodies.emplace_back(1, "Planet A", 1.0, 1.0, Vec3(100, 0, 0),
-                        Vec3(0, 0, 3));
+                        Vec3(0, 3, 0));
     bodies.emplace_back(2, "Planet B", 2.0, 1.0, Vec3(0, 100, 0),
                         Vec3(-2, 0, 0));
     break;

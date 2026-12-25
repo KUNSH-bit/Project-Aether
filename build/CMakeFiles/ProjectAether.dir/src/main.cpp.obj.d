@@ -334,4 +334,10 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/SFML/System/MemoryInputStream.hpp \
  C:/msys64/ucrt64/include/SFML/System/Sleep.hpp \
  C:/msys64/ucrt64/include/SFML/System/TimeoutWithPredicate.hpp \
- C:/msys64/ucrt64/include/SFML/System/Version.hpp
+ C:/msys64/ucrt64/include/SFML/System/Version.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Renderer.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/Simulation.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/math/Vec3.hpp \
+ C:/msys64/ucrt64/include/c++/16.2.0/iostream \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/SceneFactory.hpp
