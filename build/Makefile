@@ -232,6 +232,30 @@ src/physics/Gravity.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.s
 .PHONY : src/physics/Gravity.cpp.s
 
+src/simulation/SceneFactory.obj: src/simulation/SceneFactory.cpp.obj
+.PHONY : src/simulation/SceneFactory.obj
+
+# target to build an object file
+src/simulation/SceneFactory.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj
+.PHONY : src/simulation/SceneFactory.cpp.obj
+
+src/simulation/SceneFactory.i: src/simulation/SceneFactory.cpp.i
+.PHONY : src/simulation/SceneFactory.i
+
+# target to preprocess a source file
+src/simulation/SceneFactory.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.i
+.PHONY : src/simulation/SceneFactory.cpp.i
+
+src/simulation/SceneFactory.s: src/simulation/SceneFactory.cpp.s
+.PHONY : src/simulation/SceneFactory.s
+
+# target to generate assembly for a file
+src/simulation/SceneFactory.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.s
+.PHONY : src/simulation/SceneFactory.cpp.s
+
 src/simulation/Simulation.obj: src/simulation/Simulation.cpp.obj
 .PHONY : src/simulation/Simulation.obj
 
@@ -277,6 +301,9 @@ help:
 	@echo ... src/physics/Gravity.obj
 	@echo ... src/physics/Gravity.i
 	@echo ... src/physics/Gravity.s
+	@echo ... src/simulation/SceneFactory.obj
+	@echo ... src/simulation/SceneFactory.i
+	@echo ... src/simulation/SceneFactory.s
 	@echo ... src/simulation/Simulation.obj
 	@echo ... src/simulation/Simulation.i
 	@echo ... src/simulation/Simulation.s

@@ -198,4 +198,5 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.2.0/tr1/poly_laguerre.tcc \
  C:/msys64/ucrt64/include/c++/16.2.0/tr1/riemann_zeta.tcc \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/SceneFactory.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/Simulation.hpp

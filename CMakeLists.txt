@@ -16,6 +16,7 @@ add_executable(ProjectAether
     src/physics/Gravity.cpp
 
     src/simulation/Simulation.cpp
+    src/simulation/SceneFactory.cpp
 
 )
 
