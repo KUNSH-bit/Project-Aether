@@ -28,7 +28,7 @@ CMAKE_BUILD_TYPE:STRING=
 CMAKE_COLOR_MAKEFILE:BOOL=ON
 
 //CXX compiler
-CMAKE_CXX_COMPILER:FILEPATH=C:/msys64/ucrt64/bin/c++.exe
+CMAKE_CXX_COMPILER:STRING=C:/msys64/ucrt64/bin/g++.exe
 
 //A wrapper around 'ar' adding the appropriate '--plugin' option
 // for the GCC compiler
@@ -57,7 +57,7 @@ CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
 CMAKE_CXX_STANDARD_LIBRARIES:STRING=-lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
 
 //C compiler
-CMAKE_C_COMPILER:FILEPATH=C:/msys64/ucrt64/bin/cc.exe
+CMAKE_C_COMPILER:STRING=C:/msys64/ucrt64/bin/gcc.exe
 
 //A wrapper around 'ar' adding the appropriate '--plugin' option
 // for the GCC compiler
@@ -109,8 +109,56 @@ CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=C:/Users/Kunsh Agarwal/Downloads/c++ cod
 //Convert GNU import libraries to MS format (requires Visual Studio)
 CMAKE_GNUtoMS:BOOL=OFF
 
+//User executables (bin)
+CMAKE_INSTALL_BINDIR:PATH=bin
+
+//Read-only architecture-independent data (DATAROOTDIR)
+CMAKE_INSTALL_DATADIR:PATH=
+
+//Read-only architecture-independent data root (share)
+CMAKE_INSTALL_DATAROOTDIR:PATH=share
+
+//Documentation root (DATAROOTDIR/doc/PROJECT_NAME)
+CMAKE_INSTALL_DOCDIR:PATH=
+
+//C header files (include)
+CMAKE_INSTALL_INCLUDEDIR:PATH=include
+
+//Info documentation (DATAROOTDIR/info)
+CMAKE_INSTALL_INFODIR:PATH=
+
+//Object code libraries (lib)
+CMAKE_INSTALL_LIBDIR:PATH=lib
+
+//Program executables (libexec)
+CMAKE_INSTALL_LIBEXECDIR:PATH=libexec
+
+//Locale-dependent data (DATAROOTDIR/locale)
+CMAKE_INSTALL_LOCALEDIR:PATH=
+
+//Modifiable single-machine data (var)
+CMAKE_INSTALL_LOCALSTATEDIR:PATH=var
+
+//Man documentation (DATAROOTDIR/man)
+CMAKE_INSTALL_MANDIR:PATH=
+
+//C header files for non-gcc (/usr/include)
+CMAKE_INSTALL_OLDINCLUDEDIR:PATH=/usr/include
+
 //Install path prefix, prepended onto install directories.
 CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/ProjectAether
+
+//Run-time variable data (LOCALSTATEDIR/run)
+CMAKE_INSTALL_RUNSTATEDIR:PATH=
+
+//System admin executables (sbin)
+CMAKE_INSTALL_SBINDIR:PATH=sbin
+
+//Modifiable architecture-independent data (com)
+CMAKE_INSTALL_SHAREDSTATEDIR:PATH=com
+
+//Read-only single-machine data (etc)
+CMAKE_INSTALL_SYSCONFDIR:PATH=etc
 
 //Path to a program.
 CMAKE_LINKER:FILEPATH=C:/msys64/ucrt64/bin/ld.exe
@@ -161,6 +209,21 @@ CMAKE_PROJECT_NAME:STATIC=ProjectAether
 
 //Value Computed by CMake
 CMAKE_PROJECT_SPDX_LICENSE:STATIC=
+
+//Value Computed by CMake
+CMAKE_PROJECT_VERSION:STATIC=3.0.0
+
+//Value Computed by CMake
+CMAKE_PROJECT_VERSION_MAJOR:STATIC=3
+
+//Value Computed by CMake
+CMAKE_PROJECT_VERSION_MINOR:STATIC=0
+
+//Value Computed by CMake
+CMAKE_PROJECT_VERSION_PATCH:STATIC=0
+
+//Value Computed by CMake
+CMAKE_PROJECT_VERSION_TWEAK:STATIC=
 
 //Path to a program.
 CMAKE_RANLIB:FILEPATH=C:/msys64/ucrt64/bin/ranlib.exe
@@ -245,6 +308,70 @@ CMAKE_TAPI:FILEPATH=CMAKE_TAPI-NOTFOUND
 // Studio IDE projects all commands are done without /nologo.
 CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 
+//No help, variable specified on the command line.
+FREETYPE_INCLUDE_DIRS:UNINITIALIZED=C:/msys64/ucrt64/include/freetype2
+
+//Path to a file.
+FREETYPE_INCLUDE_DIR_freetype2:PATH=FREETYPE_INCLUDE_DIR_freetype2-NOTFOUND
+
+//Path to a file.
+FREETYPE_INCLUDE_DIR_ft2build:PATH=FREETYPE_INCLUDE_DIR_ft2build-NOTFOUND
+
+//Path to a library.
+FREETYPE_LIBRARY:FILEPATH=C:/msys64/ucrt64/lib/libfreetype.dll.a
+
+//No help, variable specified on the command line.
+FREETYPE_VERSION_STRING:UNINITIALIZED=2.15.0
+
+//Path to a file.
+HarfBuzz_INCLUDE_DIR:PATH=C:/msys64/ucrt64/include/harfbuzz
+
+//Path to a library.
+HarfBuzz_LIBRARY:FILEPATH=C:/msys64/ucrt64/lib/libharfbuzz.dll.a
+
+//Dear ImGui source directory
+IMGUI_DIR:PATH=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/external/imgui
+
+//Path to a file.
+IMGUI_INCLUDE_DIR:PATH=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/external/imgui
+
+IMGUI_SFML_BUILD_EXAMPLES:BOOL=OFF
+
+IMGUI_SFML_BUILD_TESTING:BOOL=OFF
+
+//Path to a directory containing user ImGui config
+IMGUI_SFML_CONFIG_DIR:PATH=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/external/imgui-sfml
+
+//Path where user's config header will be installed
+IMGUI_SFML_CONFIG_INSTALL_DIR:PATH=
+
+//Name of a custom user ImGui config header
+IMGUI_SFML_CONFIG_NAME:STRING=imconfig-SFML.h
+
+//Disable obsolete ImGui functions
+IMGUI_SFML_DISABLE_OBSOLETE_FUNCTIONS:BOOL=OFF
+
+//Enable compiler warnings
+IMGUI_SFML_ENABLE_WARNINGS:BOOL=OFF
+
+//Use find_package to find SFML
+IMGUI_SFML_FIND_SFML:BOOL=ON
+
+//Use default imconfig-SFML.h
+IMGUI_SFML_USE_DEFAULT_CONFIG:BOOL=ON
+
+//OpenGL library for win32
+OPENGL_gl_LIBRARY:STRING=opengl32
+
+//GLU library for win32
+OPENGL_glu_LIBRARY:STRING=glu32
+
+//Arguments to supply to pkg-config
+PKG_CONFIG_ARGN:STRING=
+
+//pkg-config executable
+PKG_CONFIG_EXECUTABLE:FILEPATH=C:/msys64/ucrt64/bin/pkg-config.exe
+
 //Value Computed by CMake
 ProjectAether_BINARY_DIR:STATIC=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/build
 
@@ -259,6 +386,18 @@ SFML_DIR:PATH=C:/msys64/ucrt64/lib/cmake/SFML
 
 //Path to a file.
 SFML_DOC_DIR:PATH=SFML_DOC_DIR-NOTFOUND
+
+//Value Computed by CMake
+imgui_sfml_BINARY_DIR:STATIC=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/build/external/imgui-sfml
+
+//Value Computed by CMake
+imgui_sfml_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+imgui_sfml_SOURCE_DIR:STATIC=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/external/imgui-sfml
+
+//Path to a library.
+pkgcfg_lib_PC_HARFBUZZ_harfbuzz:FILEPATH=C:/msys64/ucrt64/lib/libharfbuzz.dll.a
 
 
 ########################
@@ -352,9 +491,43 @@ CMAKE_GENERATOR_INSTANCE:INTERNAL=
 CMAKE_GENERATOR_PLATFORM:INTERNAL=
 //Name of generator toolset.
 CMAKE_GENERATOR_TOOLSET:INTERNAL=
+//Test CMAKE_HAVE_LIBC_PTHREAD
+CMAKE_HAVE_LIBC_PTHREAD:INTERNAL=1
 //Source directory with the top level CMakeLists.txt file for this
 // project
 CMAKE_HOME_DIRECTORY:INTERNAL=C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether
+//ADVANCED property for variable: CMAKE_INSTALL_BINDIR
+CMAKE_INSTALL_BINDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_DATADIR
+CMAKE_INSTALL_DATADIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_DATAROOTDIR
+CMAKE_INSTALL_DATAROOTDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_DOCDIR
+CMAKE_INSTALL_DOCDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_INCLUDEDIR
+CMAKE_INSTALL_INCLUDEDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_INFODIR
+CMAKE_INSTALL_INFODIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_LIBDIR
+CMAKE_INSTALL_LIBDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_LIBEXECDIR
+CMAKE_INSTALL_LIBEXECDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_LOCALEDIR
+CMAKE_INSTALL_LOCALEDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_LOCALSTATEDIR
+CMAKE_INSTALL_LOCALSTATEDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_MANDIR
+CMAKE_INSTALL_MANDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_OLDINCLUDEDIR
+CMAKE_INSTALL_OLDINCLUDEDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_RUNSTATEDIR
+CMAKE_INSTALL_RUNSTATEDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_SBINDIR
+CMAKE_INSTALL_SBINDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_SHAREDSTATEDIR
+CMAKE_INSTALL_SHAREDSTATEDIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_INSTALL_SYSCONFDIR
+CMAKE_INSTALL_SYSCONFDIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_LINKER
 CMAKE_LINKER-ADVANCED:INTERNAL=1
 //Name of CMakeLists files to read
@@ -374,7 +547,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=1
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=2
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
@@ -434,4 +607,72 @@ CMAKE_TAPI-ADVANCED:INTERNAL=1
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //Deprecated.  Use -W[no-]deprecated instead.
 CMAKE_WARN_DEPRECATED:INTERNAL=ON
+//Details about finding Freetype
+FIND_PACKAGE_MESSAGE_DETAILS_Freetype:INTERNAL=[C:/msys64/ucrt64/lib/libfreetype.dll.a][C:/msys64/ucrt64/include/freetype2][2.15.0][v()]
+//Details about finding HarfBuzz
+FIND_PACKAGE_MESSAGE_DETAILS_HarfBuzz:INTERNAL=[C:/msys64/ucrt64/include/harfbuzz][C:/msys64/ucrt64/lib/libharfbuzz.dll.a][ON][v15.1.0()]
+//Details about finding OpenGL
+FIND_PACKAGE_MESSAGE_DETAILS_OpenGL:INTERNAL=[opengl32][found components: OpenGL ][v()]
+//Details about finding Threads
+FIND_PACKAGE_MESSAGE_DETAILS_Threads:INTERNAL=[TRUE][v()]
+//ADVANCED property for variable: FREETYPE_INCLUDE_DIR_freetype2
+FREETYPE_INCLUDE_DIR_freetype2-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: FREETYPE_INCLUDE_DIR_ft2build
+FREETYPE_INCLUDE_DIR_ft2build-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: FREETYPE_LIBRARY
+FREETYPE_LIBRARY-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: HarfBuzz_INCLUDE_DIR
+HarfBuzz_INCLUDE_DIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: HarfBuzz_LIBRARY
+HarfBuzz_LIBRARY-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: OPENGL_gl_LIBRARY
+OPENGL_gl_LIBRARY-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: OPENGL_glu_LIBRARY
+OPENGL_glu_LIBRARY-ADVANCED:INTERNAL=1
+PC_HARFBUZZ_CFLAGS:INTERNAL=-IC:/msys64/ucrt64/bin/../include/harfbuzz;-IC:/msys64/ucrt64/bin/../include/freetype2;-IC:/msys64/ucrt64/bin/../include;-IC:/msys64/ucrt64/bin/../include/libpng16;-IC:/msys64/ucrt64/bin/../include/glib-2.0;-IC:/msys64/ucrt64/bin/../lib/glib-2.0/include
+PC_HARFBUZZ_CFLAGS_I:INTERNAL=
+PC_HARFBUZZ_CFLAGS_OTHER:INTERNAL=
+PC_HARFBUZZ_FOUND:INTERNAL=1
+PC_HARFBUZZ_INCLUDEDIR:INTERNAL=C:/msys64/ucrt64/bin/../include
+PC_HARFBUZZ_INCLUDE_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../include/harfbuzz;C:/msys64/ucrt64/bin/../include/freetype2;C:/msys64/ucrt64/bin/../include;C:/msys64/ucrt64/bin/../include/libpng16;C:/msys64/ucrt64/bin/../include/glib-2.0;C:/msys64/ucrt64/bin/../lib/glib-2.0/include
+PC_HARFBUZZ_LDFLAGS:INTERNAL=-LC:/msys64/ucrt64/bin/../lib;-lharfbuzz
+PC_HARFBUZZ_LDFLAGS_OTHER:INTERNAL=
+PC_HARFBUZZ_LIBDIR:INTERNAL=C:/msys64/ucrt64/bin/../lib
+PC_HARFBUZZ_LIBRARIES:INTERNAL=harfbuzz
+PC_HARFBUZZ_LIBRARY_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../lib
+PC_HARFBUZZ_LIBS:INTERNAL=
+PC_HARFBUZZ_LIBS_L:INTERNAL=
+PC_HARFBUZZ_LIBS_OTHER:INTERNAL=
+PC_HARFBUZZ_LIBS_PATHS:INTERNAL=
+PC_HARFBUZZ_MODULE_NAME:INTERNAL=harfbuzz
+PC_HARFBUZZ_PREFIX:INTERNAL=C:/msys64/ucrt64/bin/..
+PC_HARFBUZZ_STATIC_CFLAGS:INTERNAL=-IC:/msys64/ucrt64/bin/../include/harfbuzz;-IC:/msys64/ucrt64/bin/../include/freetype2;-IC:/msys64/ucrt64/bin/../include;-IC:/msys64/ucrt64/bin/../include/libpng16;-IC:/msys64/ucrt64/bin/../include/glib-2.0;-IC:/msys64/ucrt64/bin/../lib/glib-2.0/include
+PC_HARFBUZZ_STATIC_CFLAGS_I:INTERNAL=
+PC_HARFBUZZ_STATIC_CFLAGS_OTHER:INTERNAL=
+PC_HARFBUZZ_STATIC_INCLUDE_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../include/harfbuzz;C:/msys64/ucrt64/bin/../include/freetype2;C:/msys64/ucrt64/bin/../include;C:/msys64/ucrt64/bin/../include/libpng16;C:/msys64/ucrt64/bin/../include/glib-2.0;C:/msys64/ucrt64/bin/../lib/glib-2.0/include
+PC_HARFBUZZ_STATIC_LDFLAGS:INTERNAL=-LC:/msys64/ucrt64/bin/../lib;-lharfbuzz;-lm;-lusp10;-lgdi32;-lrpcrt4;-luser32;-ldwrite;-lfreetype;-lbz2;-lpng16;-lm;-lz;-lbrotlidec;-lbrotlicommon;-lglib-2.0;-lintl;-lws2_32;-lole32;-lwinmm;-lshlwapi;-luuid;-latomic;-lm;-lpcre2-8;-lgraphite2
+PC_HARFBUZZ_STATIC_LDFLAGS_OTHER:INTERNAL=
+PC_HARFBUZZ_STATIC_LIBDIR:INTERNAL=
+PC_HARFBUZZ_STATIC_LIBRARIES:INTERNAL=harfbuzz;m;usp10;gdi32;rpcrt4;user32;dwrite;freetype;bz2;png16;m;z;brotlidec;brotlicommon;glib-2.0;intl;ws2_32;ole32;winmm;shlwapi;uuid;atomic;m;pcre2-8;graphite2
+PC_HARFBUZZ_STATIC_LIBRARY_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../lib
+PC_HARFBUZZ_STATIC_LIBS:INTERNAL=
+PC_HARFBUZZ_STATIC_LIBS_L:INTERNAL=
+PC_HARFBUZZ_STATIC_LIBS_OTHER:INTERNAL=
+PC_HARFBUZZ_STATIC_LIBS_PATHS:INTERNAL=
+PC_HARFBUZZ_VERSION:INTERNAL=15.1.0
+PC_HARFBUZZ_harfbuzz_INCLUDEDIR:INTERNAL=
+PC_HARFBUZZ_harfbuzz_LIBDIR:INTERNAL=
+PC_HARFBUZZ_harfbuzz_PREFIX:INTERNAL=
+PC_HARFBUZZ_harfbuzz_VERSION:INTERNAL=
+//ADVANCED property for variable: PKG_CONFIG_ARGN
+PKG_CONFIG_ARGN-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: PKG_CONFIG_EXECUTABLE
+PKG_CONFIG_EXECUTABLE-ADVANCED:INTERNAL=1
+//CMAKE_INSTALL_PREFIX during last run
+_GNUInstallDirs_LAST_CMAKE_INSTALL_PREFIX:INTERNAL=C:/Program Files (x86)/ProjectAether
+__pkg_config_arguments_PC_HARFBUZZ:INTERNAL=QUIET;harfbuzz
+__pkg_config_checked_PC_HARFBUZZ:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_PC_HARFBUZZ_harfbuzz
+pkgcfg_lib_PC_HARFBUZZ_harfbuzz-ADVANCED:INTERNAL=1
+prefix_result:INTERNAL=C:/msys64/ucrt64/bin/../lib
 

@@ -76,150 +76,150 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: CMakeFiles/ProjectAether.dir/incl
 CMakeFiles/ProjectAether.dir/src/main.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/main.cpp
 CMakeFiles/ProjectAether.dir/src/main.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/ProjectAether.dir/src/main.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/main.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\main.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\main.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\main.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/main.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\main.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\main.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\main.cpp"
 
 CMakeFiles/ProjectAether.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/main.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\main.cpp" > CMakeFiles\ProjectAether.dir\src\main.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\main.cpp" > CMakeFiles\ProjectAether.dir\src\main.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/main.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\main.cpp" -o CMakeFiles\ProjectAether.dir\src\main.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\main.cpp" -o CMakeFiles\ProjectAether.dir\src\main.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/math/Mat4.cpp
 CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\math\Mat4.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\math\Mat4.cpp"
 
 CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\math\Mat4.cpp" > CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\math\Mat4.cpp" > CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\math\Mat4.cpp" -o CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\math\Mat4.cpp" -o CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/physics/CelestialBody.cpp
 CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp"
 
 CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp" > CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp" > CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp" -o CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp" -o CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/physics/Gravity.cpp
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Gravity.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Gravity.cpp"
 
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Gravity.cpp" > CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Gravity.cpp" > CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Gravity.cpp" -o CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Gravity.cpp" -o CMakeFiles\ProjectAether.dir\src\physics\Gravity.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/simulation/Simulation.cpp
 CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\Simulation.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\Simulation.cpp"
 
 CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\Simulation.cpp" > CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\Simulation.cpp" > CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\Simulation.cpp" -o CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\Simulation.cpp" -o CMakeFiles\ProjectAether.dir\src\simulation\Simulation.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/simulation/SceneFactory.cpp
 CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\SceneFactory.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\SceneFactory.cpp"
 
 CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\SceneFactory.cpp" > CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\SceneFactory.cpp" > CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\SceneFactory.cpp" -o CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\simulation\SceneFactory.cpp" -o CMakeFiles\ProjectAether.dir\src\simulation\SceneFactory.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Renderer.cpp
 CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Renderer.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Renderer.cpp"
 
 CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Renderer.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Renderer.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Renderer.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Renderer.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Renderer.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Camera3D.cpp
 CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Camera3D.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Camera3D.cpp"
 
 CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Camera3D.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Camera3D.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Camera3D.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Camera3D.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Camera3D.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Shader.cpp
 CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Shader.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Shader.cpp"
 
 CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Shader.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Shader.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Shader.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Shader.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Shader.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
 CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Mesh.cpp
 CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Mesh.cpp"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Mesh.cpp"
 
 CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Mesh.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Mesh.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.i
 
 CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Mesh.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\Mesh.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\Mesh.cpp.s
 
 # Object files for target ProjectAether
 ProjectAether_OBJECTS = \
@@ -248,10 +248,11 @@ ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/build.make
+ProjectAether.exe: libglad.a
+ProjectAether.exe: external/imgui-sfml/libImGui-SFML.a
 ProjectAether.exe: C:/msys64/ucrt64/lib/libsfml-graphics.dll.a
 ProjectAether.exe: C:/msys64/ucrt64/lib/libsfml-window.dll.a
 ProjectAether.exe: C:/msys64/ucrt64/lib/libsfml-system.dll.a
-ProjectAether.exe: libglad.a
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/linkLibs.rsp
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/objects1.rsp
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/link.txt

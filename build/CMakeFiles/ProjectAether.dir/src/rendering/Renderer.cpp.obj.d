@@ -351,4 +351,14 @@ CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
  C:/msys64/ucrt64/include/c++/16.2.0/algorithm \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_algo.h \
- C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h
+ C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/imgui/imgui.h \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imconfig-SFML.h \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imgui-SFML_export.h \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/imgui/imconfig.h \
+ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/float.h \
+ C:/msys64/ucrt64/include/float.h \
+ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stdarg.h \
+ C:/msys64/ucrt64/include/stdarg.h \
+ C:/msys64/ucrt64/include/_mingw_stdarg.h \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imgui-SFML.h
