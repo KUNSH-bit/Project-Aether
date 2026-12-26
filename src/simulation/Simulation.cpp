@@ -14,6 +14,7 @@ void Simulation::addBody(const CelBody &body) { bodies.push_back(body); }
 
 void Simulation::simulateOneStep() {
   Physics::velocityVerletStep(bodies, timeStep);
+  resolveCollisions();
   elapsedTime += timeStep;
 }
 
@@ -215,33 +216,30 @@ void Simulation::restoreSnapshot(const SimulationSnapshot &snapshot) {
 }
 
 bool Simulation::resolveCollisions() {
-  std::cout << "Collision check. Bodies: " << bodies.size() << '\n';
   bool changed = false;
 
   for (std::size_t i = 0; i < bodies.size();) {
-    bool mergedPair = false;
+    bool mergedAny = false;
 
-    for (std::size_t j = i + 1; j < bodies.size(); ++j) {
-      if (!Physics::bodiesTouch(bodies[i], bodies[j]))
+    for (std::size_t j = i + 1; j < bodies.size();) {
+      if (!Physics::bodiesTouch(bodies[i], bodies[j])) {
+        ++j;
         continue;
+      }
 
-      CelBody merged = Physics::mergeBodies(bodies[i], bodies[j]);
-      std::cout << "Combining: "<< std::endl;
-      bodies[i] = merged;
-      bodies.erase(bodies.begin() + j);
+      bodies[i] = Physics::mergeBodies(bodies[i], bodies[j]);
+      bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(j));
       changed = true;
-      mergedPair = true;
-      break;
+      mergedAny = true;
     }
 
-    if (mergedPair)
-      i = 0;
-    else
+    if (!mergedAny) {
       ++i;
+    }
   }
 
-  if (changed)
+  if (changed) {
     ++sceneRevision;
-  std::cout << "Collision check 2. Bodies: " << bodies.size() << '\n';
+  }
   return changed;
 }
