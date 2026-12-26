@@ -34,7 +34,8 @@ target_link_libraries(ProjectAether PRIVATE
     SFML::System
 )
 
-file(
-    COPY ${C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether}/assets
-    DESTINATION ${C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether}
+add_custom_command(TARGET ProjectAether POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+            "$<TARGET_FILE_DIR:ProjectAether>/assets"
 )
