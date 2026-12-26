@@ -7,17 +7,15 @@
 #include <memory>
 #include <optional>
 #include <unordered_map>
-#include <deque>
-#include <unordered_map>
 #include <vector>
 
 #include "math/Mat4.hpp"
 #include "rendering/Camera3D.hpp"
+#include "rendering/ImpactFlash.hpp"
 #include "rendering/Mesh.hpp"
 #include "rendering/Shader.hpp"
 #include "rendering/SimulatorUI.hpp"
 #include "simulation/Simulation.hpp"
-#include "rendering/ImpactFlash.hpp"
 
 class Renderer {
 private:
@@ -45,10 +43,6 @@ private:
   bool rightDragging = false;
   sf::Vector2i lastMousePosition;
   std::vector<ImpactFlash> impactFlashes;
-  void updateTrails(const Simulation &simulation);
-  void drawGLBodies(const Simulation &simulation);
-  void drawImpactFlashes();
-  void drawGLTrails();
 
   std::optional<ProjectedPoint> project(const Vec3 &position) const;
 
@@ -61,6 +55,7 @@ private:
 
   void updateTrails(const Simulation &simulation);
   void drawGLBodies(const Simulation &simulation);
+  void drawImpactFlashes();
   void drawGLTrails();
   void drawBodyOverlay(const CelBody &body);
   void selectBodyAt(sf::Vector2f mousePosition, const Simulation &simulation);
@@ -82,8 +77,6 @@ public:
   void processEvents(Simulation &simulation);
   void addImpactFlash(const CollisionEvent &event);
   void updateImpactFlashes(double frameDelta);
-  void render(Simulation& simulation, sf::Time frameTime);
-  void addImpactFlash(const CollisionEvent &event);
-  void updateImpactFlashes(double frameDelta);
   void clearImpactFlashes();
+  void render(Simulation &simulation, sf::Time frameTime);
 };

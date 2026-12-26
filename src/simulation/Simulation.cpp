@@ -253,3 +253,9 @@ bool Simulation::resolveCollisions() {
   }
   return changed;
 }
+
+const std::vector<CollisionEvent> &Simulation::getCollisionEvents() const {
+  return collisionEvents;
+}
+
+void Simulation::clearCollisionEvents() { collisionEvents.clear(); }
