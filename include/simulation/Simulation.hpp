@@ -27,6 +27,7 @@ private:
   double accumulator = 0.0;
   double droppedTime = 0.0;
   double timeScale = 1.0;
+  unsigned long long sceneRevision = 0;
 
   bool paused = false;
 
@@ -55,6 +56,7 @@ public:
   double getTimeScale() const;
   bool removeBody(int id);
   bool updateBody(int id, const CelBody &replacement);
+  unsigned long long getSceneRevision() const { return sceneRevision; }
   int getNextBodyId() const;
 
   void setTimeStep(double dt);

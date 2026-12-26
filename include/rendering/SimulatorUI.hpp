@@ -1,6 +1,8 @@
 #pragma once
 
+#include "simulation/SceneFactory.hpp"
 #include "simulation/Simulation.hpp"
+
 
 class SimulatorUI {
 private:
@@ -19,6 +21,7 @@ private:
   void drawInspector(Simulation &simulation);
   void drawCreateWindow(Simulation &simulation);
   void loadBody(const CelBody &body);
+  void loadPreset(Simulation &simulation, ScenePreset preset);
   void resetEditor();
 
 public:

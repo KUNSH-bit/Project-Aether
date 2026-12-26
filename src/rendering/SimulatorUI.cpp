@@ -182,3 +182,161 @@ void SimulatorUI::drawCreateWindow(Simulation &simulation) {
 
   ImGui::End();
 }
+
+void SimulatorUI::drawInspector(Simulation &simulation) {
+  if (!showInspector)
+    return;
+
+  const auto &bodies = simulation.getBodies();
+
+  auto it =
+      std::find_if(bodies.begin(), bodies.end(), [this](const CelBody &body) {
+        return body.id == selectedId;
+      });
+
+  ImGui::SetNextWindowSize(ImVec2(380, 400), ImGuiCond_FirstUseEver);
+
+  if (ImGui::Begin("Body Inspector", &showInspector)) {
+    if (it == bodies.end()) {
+      ImGui::TextUnformatted("Select a body to inspect.");
+      ImGui::End();
+      return;
+    }
+
+    const CelBody &body = *it;
+
+    if (editingId != body.id)
+      loadBody(body);
+
+    ImGui::Text("ID: %d", body.id);
+    ImGui::Text("Selected: %s", body.name.c_str());
+
+    ImGui::Separator();
+
+    ImGui::TextUnformatted("Live telemetry");
+
+    ImGui::Text("Position: %.3f, %.3f, %.3f", body.position.x, body.position.y,
+                body.position.z);
+
+    ImGui::Text("Velocity: %.3f, %.3f, %.3f", body.velocity.x, body.velocity.y,
+                body.velocity.z);
+
+    ImGui::Text("Acceleration: %.3f, %.3f, %.3f", body.acceleration.x,
+                body.acceleration.y, body.acceleration.z);
+
+    ImGui::Separator();
+
+    ImGui::TextUnformatted("Edit properties");
+
+    ImGui::InputText("Name", bodyName, sizeof(bodyName));
+
+    ImGui::InputDouble("Mass", &mass, 0.1, 1.0, "%.3f");
+    ImGui::InputDouble("Radius", &radius, 0.1, 1.0, "%.3f");
+
+    editVector("Position", position, 0.1f);
+    editVector("Velocity", velocity, 0.01f);
+
+    const bool valid = bodyName[0] != '\0' && std::isfinite(mass) &&
+                       std::isfinite(radius) && mass > 0.0 && radius > 0.0 &&
+                       validVector(position) && validVector(velocity);
+
+    ImGui::BeginDisabled(!valid);
+
+    if (ImGui::Button("Apply Changes")) {
+      CelBody updated = body;
+
+      updated.name = bodyName;
+      updated.mass = mass;
+      updated.radius = radius;
+
+      updated.position = Vec3{position[0], position[1], position[2]};
+
+      updated.velocity = Vec3{velocity[0], velocity[1], velocity[2]};
+
+      simulation.updateBody(selectedId, updated);
+    }
+
+    ImGui::EndDisabled();
+
+    ImGui::SameLine();
+
+    if (ImGui::Button("Reload Values"))
+      loadBody(body);
+
+    ImGui::Separator();
+
+    if (ImGui::Button("Delete Body"))
+      ImGui::OpenPopup("Confirm deletion");
+
+    if (ImGui::BeginPopupModal("Confirm deletion", nullptr,
+                               ImGuiWindowFlags_AlwaysAutoResize)) {
+      ImGui::TextUnformatted("Remove this body from the simulation?");
+
+      if (ImGui::Button("Delete")) {
+        simulation.removeBody(selectedId);
+        selectedId = -1;
+        editingId = -1;
+
+        ImGui::CloseCurrentPopup();
+      }
+
+      ImGui::SameLine();
+
+      if (ImGui::Button("Cancel"))
+        ImGui::CloseCurrentPopup();
+
+      ImGui::EndPopup();
+    }
+  }
+
+  ImGui::End();
+}
+
+void SimulatorUI::draw(Simulation &simulation) {
+  drawControls(simulation);
+  drawBodyList(simulation);
+  drawInspector(simulation);
+  drawCreateWindow(simulation);
+  if (ImGui::BeginMainMenuBar()) {
+    if (ImGui::BeginMenu("Scene")) {
+      if (ImGui::MenuItem("Starter System")) {
+        loadPreset(simulation, ScenePreset::StarterSystem);
+      }
+
+      if (ImGui::MenuItem("Binary Star")) {
+        loadPreset(simulation, ScenePreset::BinaryStar);
+      }
+
+      ImGui::EndMenu();
+    }
+
+    if (ImGui::BeginMenu("Panels")) {
+      ImGui::MenuItem("Controls", nullptr, &showControls);
+      ImGui::MenuItem("Inspector", nullptr, &showInspector);
+
+      ImGui::EndMenu();
+    }
+
+    ImGui::EndMainMenuBar();
+  }
+}
+
+void SimulatorUI::loadPreset(Simulation &simulation, ScenePreset preset) {
+  const auto newBodies = SceneFactory::createScene(preset);
+
+  std::vector<int> ids;
+
+  for (const auto &body : simulation.getBodies())
+    ids.push_back(body.id);
+
+  for (int id : ids)
+    simulation.removeBody(id);
+
+  for (const auto &body : newBodies)
+    simulation.addBody(body);
+
+  simulation.saveInitialState();
+  simulation.reset();
+  selectedId = -1;
+  editingId = -1;
+}

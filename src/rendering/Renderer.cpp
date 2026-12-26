@@ -311,6 +311,9 @@ void Renderer::selectBodyAt(sf::Vector2f mousePosition,
   selectedBodyId = bestId;
   if (bestId == -1)
     followSelected = false;
+    simulatorUI.setSelectedId(-1);
+
+  simulatorUI.setSelectedId(selectedBodyId);
 }
 
 const CelBody *Renderer::getSelectedBody(const Simulation &simulation) const {
@@ -498,14 +501,21 @@ void Renderer::drawImGuiUI(const Simulation &simulation) {
   ImGui::End();
 }
 
-void Renderer::render(const Simulation &simulation, sf::Time frameTime) {
+void Renderer::render(Simulation& simulation, sf::Time frameTime) {
+  if (lastSceneRevision != simulation.getSceneRevision()) {
+    trails.clear();
+    lastSceneRevision = simulation.getSceneRevision();
+  }
   ImGui::SFML::Update(window, frameTime);
   updateCamera(simulation);
   updateTrails(simulation);
+
   const sf::Vector2u size = window.getSize();
   if (size.x == 0 || size.y == 0)
     return;
+
   window.clear(sf::Color(8, 10, 18));
+
   glViewport(0, 0, static_cast<GLsizei>(size.x), static_cast<GLsizei>(size.y));
   glEnable(GL_DEPTH_TEST);
   glDepthFunc(GL_LESS);
@@ -514,14 +524,21 @@ void Renderer::render(const Simulation &simulation, sf::Time frameTime) {
   glEnable(GL_BLEND);
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
   glClear(GL_DEPTH_BUFFER_BIT);
+
   drawGLBodies(simulation);
   drawGLTrails();
+
   window.resetGLStates();
+
   for (const CelBody &body : simulation.getBodies()) {
     drawBodyOverlay(body);
   }
   drawUI(simulation);
-  drawImGuiUI(simulation);
+
+  simulatorUI.setSelectedId(selectedBodyId);
+  simulatorUI.draw(simulation);
+  selectedBodyId = simulatorUI.getSelectedId();
+
   ImGui::SFML::Render(window);
   window.display();
 }

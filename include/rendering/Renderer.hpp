@@ -12,6 +12,7 @@
 #include "rendering/Camera3D.hpp"
 #include "rendering/Mesh.hpp"
 #include "rendering/Shader.hpp"
+#include "rendering/SimulatorUI.hpp"
 #include "simulation/Simulation.hpp"
 
 class Renderer {
@@ -47,6 +48,8 @@ private:
   Mat4 getViewMatrix() const;
   Mat4 getProjectionMatrix() const;
 
+  SimulatorUI simulatorUI;
+
   void updateTrails(const Simulation &simulation);
   void drawGLBodies(const Simulation &simulation);
   void drawGLTrails();
@@ -57,6 +60,7 @@ private:
   void drawUI(const Simulation &simulation);
   void releaseGLResources();
   bool imguiInitialized = false;
+  unsigned long long lastSceneRevision = 0;
   void drawImGuiUI(const Simulation &simulation);
 
 public:
@@ -67,5 +71,5 @@ public:
   Renderer &operator=(const Renderer &) = delete;
   bool isOpen() const;
   void processEvents(Simulation &simulation);
-  void render(const Simulation &simulation, sf::Time frameTime);
+  void render(Simulation& simulation, sf::Time frameTime);
 };
