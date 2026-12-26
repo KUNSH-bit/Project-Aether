@@ -31,6 +31,7 @@ add_executable(ProjectAether
     src/rendering/Shader.cpp
     src/rendering/Mesh.cpp
     src/rendering/SimulatorUI.cpp
+    src/rendering/ImpactFlash.cpp
 
 )
 
