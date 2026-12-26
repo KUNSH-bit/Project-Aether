@@ -33,3 +33,8 @@ target_link_libraries(ProjectAether PRIVATE
     SFML::Window
     SFML::System
 )
+
+file(
+    COPY ${C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether}/assets
+    DESTINATION ${C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether}
+)
