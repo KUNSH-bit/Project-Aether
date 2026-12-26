@@ -526,16 +526,15 @@ void Renderer::render(Simulation& simulation, sf::Time frameTime) {
   glClear(GL_DEPTH_BUFFER_BIT);
 
   drawGLBodies(simulation);
-  drawImpactFlashes();
   drawGLTrails();
 
   window.resetGLStates();
-
+  drawImpactFlashes();
+  
   for (const CelBody &body : simulation.getBodies()) {
     drawBodyOverlay(body);
   }
   drawUI(simulation);
-
   simulatorUI.setSelectedId(selectedBodyId);
   simulatorUI.draw(simulation);
   selectedBodyId = simulatorUI.getSelectedId();
@@ -569,68 +568,45 @@ void Renderer::updateImpactFlashes(double frameDelta) {
 }
 
 void Renderer::drawImpactFlashes() {
-  if (impactFlashes.empty() || !shader) {
-    return;
-  }
-
-  GLboolean prevBlend = glIsEnabled(GL_BLEND);
-  GLboolean prevCull = glIsEnabled(GL_CULL_FACE);
-  GLboolean prevDepthMask = GL_TRUE;
-  glGetBooleanv(GL_DEPTH_WRITEMASK, &prevDepthMask);
-
-  GLint prevBlendSrc = GL_SRC_ALPHA;
-  GLint prevBlendDst = GL_ONE_MINUS_SRC_ALPHA;
-  glGetIntegerv(GL_BLEND_SRC_ALPHA, &prevBlendSrc);
-  glGetIntegerv(GL_BLEND_DST_ALPHA, &prevBlendDst);
-
-  glEnable(GL_BLEND);
-  glBlendFunc(
-      GL_SRC_ALPHA,
-      GL_ONE); // Additive glow; use GL_ONE_MINUS_SRC_ALPHA for standard alpha
-  glDepthMask(GL_FALSE);
-  glDisable(GL_CULL_FACE);
-
-  shader->use();
-  // Set view/projection uniforms here to match drawGLBodies(...)
-
-  // Extract camera basis from the active view matrix (column-major Mat4
-  // assumed) right = (view[0], view[4], view[8]), up = (view[1], view[5],
-  // view[9])
-  const Vec3 camRight = camera.getRight();
-  const Vec3 camUp = camera.getUp();
-
   for (const auto &flash : impactFlashes) {
-    if (flash.duration <= 0.0) {
+    if (flash.duration <= 0.0)
       continue;
-    }
+
+    const auto point = project(flash.position);
+
+    if (!point)
+      continue;
 
     const double progress = std::clamp(flash.age / flash.duration, 0.0, 1.0);
-    const double radius = flash.initialRadius * (1.0 + 3.0 * progress);
-    const double opacity = 1.0 - progress;
 
-}
-  // Draw a quad facing the camera at flash.position with size radius and
-  // opacity
-  const Vec3 center = flash.position;
-  const Vec3 right = camRight * radius;
-  const Vec3 up = camUp * radius;
+    const float opacity = static_cast<float>(1.0 - progress);
 
-  // Define the four corners of the quad
-  const Vec3 corners[4] = {
-      center - right - up, // Bottom-left
-      center + right - up, // Bottom-right
-      center + right + up, // Top-right
-      center - right + up  // Top-left
-  };
+    const float baseRadius = std::max(
+        12.0f, static_cast<float>(flash.initialRadius * point->pixelsPerUnit));
 
-  // Set shader uniforms for color and opacity
-  shader->setVec4("uColor", 1.0f, 0.5f, 0.0f,
-                   static_cast<float>(opacity)); // Orange glow
+    const float ringRadius =
+        baseRadius * (1.0f + 3.0f * static_cast<float>(progress));
 
-  // Draw the quad using GL_TRIANGLE_STRIP or GL_QUADS (if supported)
-  glBegin(GL_QUADS);
-  for (const auto &corner : corners) {
-    glVertex3d(corner.x, corner.y, corner.z);
+    sf::CircleShape ring(ringRadius, 64);
+    ring.setOrigin({ringRadius, ringRadius});
+    ring.setPosition(point->screen);
+    ring.setFillColor(sf::Color::Transparent);
+    ring.setOutlineThickness(2.5f * opacity);
+    ring.setOutlineColor(
+        sf::Color(255, 170, 65, static_cast<std::uint8_t>(220.0f * opacity)));
+
+    window.draw(ring);
+
+    const float coreRadius = std::max(1.0f, baseRadius * 0.65f * opacity);
+
+    sf::CircleShape core(coreRadius, 48);
+    core.setOrigin({coreRadius, coreRadius});
+    core.setPosition(point->screen);
+    core.setFillColor(
+        sf::Color(255, 225, 160, static_cast<std::uint8_t>(180.0f * opacity)));
+
+    window.draw(core);
   }
-  glEnd();
 }
+
+void Renderer::clearImpactFlashes() { impactFlashes.clear(); }

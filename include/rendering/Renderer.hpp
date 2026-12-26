@@ -83,4 +83,7 @@ public:
   void addImpactFlash(const CollisionEvent &event);
   void updateImpactFlashes(double frameDelta);
   void render(Simulation& simulation, sf::Time frameTime);
+  void addImpactFlash(const CollisionEvent &event);
+  void updateImpactFlashes(double frameDelta);
+  void clearImpactFlashes();
 };
