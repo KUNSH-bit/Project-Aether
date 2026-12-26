@@ -5,6 +5,7 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/main.cpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/math/Vec3.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/physics/CelestialBody.hpp
+ C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Camera3D.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Renderer.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/simulation/SceneFactory.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/simulation/Simulation.hpp
@@ -561,6 +562,7 @@ CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/rendering/Renderer.cpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/math/Vec3.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/physics/CelestialBody.hpp
+ C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Camera3D.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Renderer.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/simulation/Simulation.hpp
  C:/msys64/ucrt64/include/SFML/Config.hpp

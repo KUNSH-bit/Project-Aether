@@ -4,6 +4,7 @@
 CMakeFiles/ProjectAether.dir/src/main.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/main.cpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CelestialBody.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Camera3D.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Renderer.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/SceneFactory.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/Simulation.hpp \
@@ -556,6 +557,7 @@ CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj: C:/Users/Kunsh\ Agarwa
 CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Renderer.cpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CelestialBody.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Camera3D.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Renderer.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/Simulation.hpp \
   C:/msys64/ucrt64/include/SFML/Config.hpp \
@@ -1329,13 +1331,15 @@ C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/re
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp:
 
+C:/msys64/ucrt64/include/SFML/System/Angle.hpp:
+
+C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Camera3D.hpp:
+
 C:/msys64/ucrt64/include/c++/16.2.0/bits/new_except.h:
 
 C:/msys64/ucrt64/include/SFML/System/Vector2.inl:
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/SceneFactory.hpp:
-
-C:/msys64/ucrt64/include/SFML/Graphics.hpp:
 
 C:/msys64/ucrt64/include/c++/16.2.0/utility:
 
@@ -1346,6 +1350,8 @@ C:/msys64/ucrt64/include/SFML/Graphics/RenderTarget.hpp:
 C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/time_members.h:
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/Simulation.hpp:
+
+C:/msys64/ucrt64/include/SFML/Graphics.hpp:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bit:
 
@@ -1451,8 +1457,6 @@ C:/msys64/ucrt64/include/SFML/Graphics/VertexBuffer.hpp:
 
 C:/msys64/ucrt64/include/SFML/Graphics/View.hpp:
 
-C:/msys64/ucrt64/include/SFML/System/Angle.hpp:
-
 C:/msys64/ucrt64/include/SFML/System/Angle.inl:
 
 C:/msys64/ucrt64/include/SFML/System/Clock.hpp:
@@ -1485,10 +1489,6 @@ C:/msys64/ucrt64/include/SFML/System/Time.hpp:
 
 C:/msys64/ucrt64/include/SFML/System/Time.inl:
 
-C:/msys64/ucrt64/include/_mingw_stat64.h:
-
-C:/msys64/ucrt64/include/SFML/System/Vector3.inl:
-
 C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/ctype_inline.h:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc:
@@ -1500,6 +1500,10 @@ C:/msys64/ucrt64/include/c++/16.2.0/pstl/pstl_config.h:
 C:/msys64/ucrt64/include/SFML/System/Vector2.hpp:
 
 C:/msys64/ucrt64/include/SFML/System/Vector3.hpp:
+
+C:/msys64/ucrt64/include/_mingw_stat64.h:
+
+C:/msys64/ucrt64/include/SFML/System/Vector3.inl:
 
 C:/msys64/ucrt64/include/SFML/System/Version.hpp:
 

@@ -232,6 +232,30 @@ src/physics/Gravity.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.s
 .PHONY : src/physics/Gravity.cpp.s
 
+src/rendering/Camera3D.obj: src/rendering/Camera3D.cpp.obj
+.PHONY : src/rendering/Camera3D.obj
+
+# target to build an object file
+src/rendering/Camera3D.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj
+.PHONY : src/rendering/Camera3D.cpp.obj
+
+src/rendering/Camera3D.i: src/rendering/Camera3D.cpp.i
+.PHONY : src/rendering/Camera3D.i
+
+# target to preprocess a source file
+src/rendering/Camera3D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.i
+.PHONY : src/rendering/Camera3D.cpp.i
+
+src/rendering/Camera3D.s: src/rendering/Camera3D.cpp.s
+.PHONY : src/rendering/Camera3D.s
+
+# target to generate assembly for a file
+src/rendering/Camera3D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.s
+.PHONY : src/rendering/Camera3D.cpp.s
+
 src/rendering/Renderer.obj: src/rendering/Renderer.cpp.obj
 .PHONY : src/rendering/Renderer.obj
 
@@ -325,6 +349,9 @@ help:
 	@echo ... src/physics/Gravity.obj
 	@echo ... src/physics/Gravity.i
 	@echo ... src/physics/Gravity.s
+	@echo ... src/rendering/Camera3D.obj
+	@echo ... src/rendering/Camera3D.i
+	@echo ... src/rendering/Camera3D.s
 	@echo ... src/rendering/Renderer.obj
 	@echo ... src/rendering/Renderer.i
 	@echo ... src/rendering/Renderer.s
