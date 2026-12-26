@@ -28,6 +28,7 @@ add_executable(ProjectAether
 
     src/rendering/Renderer.cpp
     src/rendering/Camera3D.cpp
+    src/rendering/Shader.cpp
 
 )
 

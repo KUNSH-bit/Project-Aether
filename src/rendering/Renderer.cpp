@@ -1,4 +1,5 @@
 #include "rendering/Renderer.hpp"
+#include "rendering/Shader.hpp"
 #include <SFML/Window/Context.hpp>
 #include <glad/gl.h>
 
@@ -69,6 +70,7 @@ Renderer::Renderer(unsigned int width, unsigned int height)
   window.setFramerateLimit(60);
 
   fontLoaded = font.openFromFile("assets/fonts/DejaVuSans.ttf");
+  Shader testShader("assets/shaders/basic.vert", "assets/shaders/basic.frag");
 }
 
 std::optional<ProjectedPoint> Renderer::project(const Vec3 &position) const {
