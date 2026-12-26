@@ -15,8 +15,8 @@ int main() {
   sf::Clock clock;
   while (renderer.isOpen()) {
     renderer.processEvents(simulation);
-    const double frameDelta = static_cast<double>(clock.restart().asSeconds());
-    simulation.update(frameDelta);
-    renderer.render(simulation);
+    const sf::Time frameTime = clock.restart();
+    simulation.update(static_cast<double>(frameTime.asSeconds()));
+    renderer.render(simulation,frameTime);
   }
 }
