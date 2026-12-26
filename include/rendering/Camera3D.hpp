@@ -1,6 +1,7 @@
 #pragma once
 
 #include "math/Vec3.hpp"
+
 #include <SFML/Graphics.hpp>
 #include <optional>
 
@@ -13,6 +14,7 @@ struct ProjectedPoint {
 class Camera3D {
 private:
   Vec3 target{0.0, 0.0, 0.0};
+
   double distance = 240.0;
   double yaw = -1.57079632679;
   double pitch = 1.57079632679;
@@ -21,6 +23,12 @@ private:
 
 public:
   Vec3 getPosition() const;
+  Vec3 getTarget() const;
+  Vec3 getForward() const;
+  Vec3 getRight() const;
+  Vec3 getUp() const;
+  double getFov() const;
+  double getNearPlane() const;
 
   std::optional<ProjectedPoint> project(const Vec3 &world,
                                         sf::Vector2u windowSize) const;
