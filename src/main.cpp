@@ -15,12 +15,12 @@ int main() {
   sf::Clock clock;
   while (renderer.isOpen()) {
     renderer.processEvents(simulation);
-    const sf::Time frameTime = clock.restart();
+
+    const sf::Time rawFrameTime = clock.restart();
+    const sf::Time frameTime =
+        sf::seconds(std::min(rawFrameTime.asSeconds(), 0.05f));
+
     simulation.update(static_cast<double>(frameTime.asSeconds()));
-    renderer.render(simulation,frameTime);
-    for (const auto &body : starterBodies) {
-      simulation.addBody(body);
-    }
-    simulation.saveInitialState();
+    renderer.render(simulation, frameTime);
   }
 }
