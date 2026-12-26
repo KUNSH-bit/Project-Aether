@@ -18,7 +18,7 @@ add_executable(ProjectAether
 
     src/main.cpp
 
-    src/math/Vec3.cpp
+    src/math/Mat4.cpp
 
     src/physics/CelestialBody.cpp
     src/physics/Gravity.cpp
@@ -29,6 +29,7 @@ add_executable(ProjectAether
     src/rendering/Renderer.cpp
     src/rendering/Camera3D.cpp
     src/rendering/Shader.cpp
+    src/rendering/Mesh.cpp
 
 )
 
