@@ -62,10 +62,12 @@ CMAKE_BINARY_DIR = "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\Project
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
+all: CMakeFiles/glad.dir/all
 all: CMakeFiles/ProjectAether.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
+codegen: CMakeFiles/glad.dir/codegen
 codegen: CMakeFiles/ProjectAether.dir/codegen
 .PHONY : codegen
 
@@ -74,14 +76,47 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
+clean: CMakeFiles/glad.dir/clean
 clean: CMakeFiles/ProjectAether.dir/clean
 .PHONY : clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/glad.dir
+
+# All Build rule for target.
+CMakeFiles/glad.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=10,11 "Built target glad"
+.PHONY : CMakeFiles/glad.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/glad.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/glad.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" 0
+.PHONY : CMakeFiles/glad.dir/rule
+
+# Convenience name for target.
+glad: CMakeFiles/glad.dir/rule
+.PHONY : glad
+
+# codegen rule for target.
+CMakeFiles/glad.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=10,11 "Finished codegen for target glad"
+.PHONY : CMakeFiles/glad.dir/codegen
+
+# clean rule for target.
+CMakeFiles/glad.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/clean
+.PHONY : CMakeFiles/glad.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/ProjectAether.dir
 
 # All Build rule for target.
-CMakeFiles/ProjectAether.dir/all:
+CMakeFiles/ProjectAether.dir/all: CMakeFiles/glad.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=1,2,3,4,5,6,7,8,9 "Built target ProjectAether"
@@ -89,7 +124,7 @@ CMakeFiles/ProjectAether.dir/all:
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ProjectAether.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" 9
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" 11
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/ProjectAether.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" 0
 .PHONY : CMakeFiles/ProjectAether.dir/rule

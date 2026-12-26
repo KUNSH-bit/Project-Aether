@@ -217,6 +217,7 @@ ProjectAether.exe: CMakeFiles/ProjectAether.dir/build.make
 ProjectAether.exe: C:/msys64/ucrt64/lib/libsfml-graphics.dll.a
 ProjectAether.exe: C:/msys64/ucrt64/lib/libsfml-window.dll.a
 ProjectAether.exe: C:/msys64/ucrt64/lib/libsfml-system.dll.a
+ProjectAether.exe: libglad.a
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/linkLibs.rsp
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/objects1.rsp
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/link.txt

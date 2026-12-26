@@ -116,6 +116,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named glad
+
+# Build rule for target.
+glad: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glad
+.PHONY : glad
+
+# fast build rule for target.
+glad/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/build
+.PHONY : glad/fast
+
+#=============================================================================
 # Target rules for targets named ProjectAether
 
 # Build rule for target.
@@ -135,6 +148,30 @@ ProjectAether/fast:
 test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 test_prep/all
 .PHONY : test_prep/all
+
+external/glad/src/gl.obj: external/glad/src/gl.c.obj
+.PHONY : external/glad/src/gl.obj
+
+# target to build an object file
+external/glad/src/gl.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/external/glad/src/gl.c.obj
+.PHONY : external/glad/src/gl.c.obj
+
+external/glad/src/gl.i: external/glad/src/gl.c.i
+.PHONY : external/glad/src/gl.i
+
+# target to preprocess a source file
+external/glad/src/gl.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/external/glad/src/gl.c.i
+.PHONY : external/glad/src/gl.c.i
+
+external/glad/src/gl.s: external/glad/src/gl.c.s
+.PHONY : external/glad/src/gl.s
+
+# target to generate assembly for a file
+external/glad/src/gl.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/external/glad/src/gl.c.s
+.PHONY : external/glad/src/gl.c.s
 
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
@@ -337,6 +374,10 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... ProjectAether
+	@echo ... glad
+	@echo ... external/glad/src/gl.obj
+	@echo ... external/glad/src/gl.i
+	@echo ... external/glad/src/gl.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
