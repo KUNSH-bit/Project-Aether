@@ -359,6 +359,30 @@ src/rendering/Camera3D.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.s
 .PHONY : src/rendering/Camera3D.cpp.s
 
+src/rendering/ImpactFlash.obj: src/rendering/ImpactFlash.cpp.obj
+.PHONY : src/rendering/ImpactFlash.obj
+
+# target to build an object file
+src/rendering/ImpactFlash.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj
+.PHONY : src/rendering/ImpactFlash.cpp.obj
+
+src/rendering/ImpactFlash.i: src/rendering/ImpactFlash.cpp.i
+.PHONY : src/rendering/ImpactFlash.i
+
+# target to preprocess a source file
+src/rendering/ImpactFlash.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.i
+.PHONY : src/rendering/ImpactFlash.cpp.i
+
+src/rendering/ImpactFlash.s: src/rendering/ImpactFlash.cpp.s
+.PHONY : src/rendering/ImpactFlash.s
+
+# target to generate assembly for a file
+src/rendering/ImpactFlash.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.s
+.PHONY : src/rendering/ImpactFlash.cpp.s
+
 src/rendering/Mesh.obj: src/rendering/Mesh.cpp.obj
 .PHONY : src/rendering/Mesh.obj
 
@@ -536,6 +560,9 @@ help:
 	@echo ... src/rendering/Camera3D.obj
 	@echo ... src/rendering/Camera3D.i
 	@echo ... src/rendering/Camera3D.s
+	@echo ... src/rendering/ImpactFlash.obj
+	@echo ... src/rendering/ImpactFlash.i
+	@echo ... src/rendering/ImpactFlash.s
 	@echo ... src/rendering/Mesh.obj
 	@echo ... src/rendering/Mesh.i
 	@echo ... src/rendering/Mesh.s

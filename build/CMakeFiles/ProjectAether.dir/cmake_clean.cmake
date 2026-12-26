@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj"
   "CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj.d"
+  "CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj"
+  "CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj"
   "CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj"

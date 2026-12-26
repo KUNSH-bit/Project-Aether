@@ -7,7 +7,9 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Mat4.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CelestialBody.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CollisionEvent.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Camera3D.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/ImpactFlash.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Mesh.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Renderer.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Shader.hpp \
@@ -102,6 +104,7 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads
   C:/msys64/ucrt64/include/_mingw_stat64.h \
   C:/msys64/ucrt64/include/_timeval.h \
   C:/msys64/ucrt64/include/assert.h \
+  C:/msys64/ucrt64/include/c++/16.2.0/algorithm \
   C:/msys64/ucrt64/include/c++/16.2.0/array \
   C:/msys64/ucrt64/include/c++/16.2.0/backward/auto_ptr.h \
   C:/msys64/ucrt64/include/c++/16.2.0/backward/binders.h \
@@ -177,6 +180,7 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads
   C:/msys64/ucrt64/include/c++/16.2.0/bits/ptr_traits.h \
   C:/msys64/ucrt64/include/c++/16.2.0/bits/quoted_string.h \
   C:/msys64/ucrt64/include/c++/16.2.0/bits/range_access.h \
+  C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_algo.h \
   C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_algobase.h \
   C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_base.h \
   C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_cmp.h \
@@ -271,6 +275,7 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads
   C:/msys64/ucrt64/include/c++/16.2.0/optional \
   C:/msys64/ucrt64/include/c++/16.2.0/ostream \
   C:/msys64/ucrt64/include/c++/16.2.0/pstl/execution_defs.h \
+  C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h \
   C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_memory_defs.h \
   C:/msys64/ucrt64/include/c++/16.2.0/pstl/pstl_config.h \
   C:/msys64/ucrt64/include/c++/16.2.0/ratio \
@@ -1280,6 +1285,8 @@ CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj: C:/Users/Kunsh\ Aga
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stdint.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/syslimits.h
 
+CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/ImpactFlash.cpp
+
 CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Mesh.cpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/external/glad/include/KHR/khrplatform.h \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/external/glad/include/glad/gl.h \
@@ -1444,7 +1451,9 @@ CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: C:/Users/Kunsh\ Aga
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Mat4.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CelestialBody.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CollisionEvent.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Camera3D.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/ImpactFlash.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Mesh.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Renderer.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Shader.hpp \
@@ -1999,6 +2008,7 @@ CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj: C:/Users/Kunsh\ 
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/external/imgui/imgui.h \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CelestialBody.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CollisionEvent.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/SimulatorUI.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/SceneFactory.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/Simulation.hpp \
@@ -2413,6 +2423,7 @@ CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj: C:/Users/Kunsh\ 
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CelestialBody.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/Collision.hpp \
+  C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CollisionEvent.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/Gravity.hpp \
   C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/simulation/Simulation.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
@@ -2635,11 +2646,29 @@ C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/external/g
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/external/glad/include/glad/gl.h:
 
+C:/msys64/ucrt64/include/corecrt_stdio_config.h:
+
+C:/msys64/ucrt64/include/c++/16.2.0/bits/erase_if.h:
+
+C:/msys64/ucrt64/include/SFML/Graphics/RectangleShape.hpp:
+
+C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/physics/CollisionEvent.hpp:
+
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/math/Vec3.hpp:
 
 C:/msys64/ucrt64/include/SFML/System/Angle.hpp:
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Camera3D.hpp:
+
+C:/msys64/ucrt64/include/c++/16.2.0/bits/unordered_map.h:
+
+C:/msys64/ucrt64/include/SFML/System.hpp:
+
+C:/msys64/ucrt64/include/SFML/Graphics/StencilMode.hpp:
+
+C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/basic_file.h:
+
+C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/ImpactFlash.hpp:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bits/specfun.h:
 
@@ -2666,10 +2695,6 @@ C:/msys64/ucrt64/include/c++/16.2.0/string:
 C:/msys64/ucrt64/include/c++/16.2.0/bits/monostate.h:
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/Shader.hpp:
-
-C:/msys64/ucrt64/include/errno.h:
-
-C:/msys64/ucrt64/include/SFML/System/Time.hpp:
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/include/rendering/SimulatorUI.hpp:
 
@@ -2721,6 +2746,8 @@ C:/msys64/ucrt64/include/c++/16.2.0/string_view:
 
 C:/msys64/ucrt64/include/SFML/Graphics/CoordinateType.hpp:
 
+C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/ImpactFlash.cpp:
+
 C:/msys64/ucrt64/include/SFML/Graphics/Drawable.hpp:
 
 C:/msys64/ucrt64/include/SFML/Graphics/Font.hpp:
@@ -2737,12 +2764,6 @@ C:/msys64/ucrt64/include/SFML/Graphics/Shape.hpp:
 
 C:/msys64/ucrt64/include/SFML/Graphics/PrimitiveType.hpp:
 
-C:/msys64/ucrt64/include/corecrt_stdio_config.h:
-
-C:/msys64/ucrt64/include/c++/16.2.0/bits/erase_if.h:
-
-C:/msys64/ucrt64/include/SFML/Graphics/RectangleShape.hpp:
-
 C:/msys64/ucrt64/include/SFML/Graphics/Vertex.hpp:
 
 C:/msys64/ucrt64/include/SFML/Graphics/RenderStates.hpp:
@@ -2758,12 +2779,6 @@ C:/msys64/ucrt64/include/c++/16.2.0/ext/aligned_buffer.h:
 C:/msys64/ucrt64/include/SFML/Graphics/RenderWindow.hpp:
 
 C:/msys64/ucrt64/include/SFML/Graphics/Shader.hpp:
-
-C:/msys64/ucrt64/include/c++/16.2.0/bits/unordered_map.h:
-
-C:/msys64/ucrt64/include/SFML/System.hpp:
-
-C:/msys64/ucrt64/include/SFML/Graphics/StencilMode.hpp:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bits/predefined_ops.h:
 
@@ -2808,6 +2823,10 @@ C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/gthr-default.h:
 C:/msys64/ucrt64/include/SFML/System/Sleep.hpp:
 
 C:/msys64/ucrt64/include/SFML/System/String.inl:
+
+C:/msys64/ucrt64/include/errno.h:
+
+C:/msys64/ucrt64/include/SFML/System/Time.hpp:
 
 C:/msys64/ucrt64/include/SFML/System/Time.inl:
 
@@ -2913,6 +2932,8 @@ C:/msys64/ucrt64/include/_timeval.h:
 
 C:/msys64/ucrt64/include/assert.h:
 
+C:/msys64/ucrt64/include/c++/16.2.0/algorithm:
+
 C:/msys64/ucrt64/include/c++/16.2.0/array:
 
 C:/msys64/ucrt64/include/c++/16.2.0/numbers:
@@ -2991,9 +3012,9 @@ C:/msys64/ucrt64/include/c++/16.2.0/bits/exception.h:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bits/exception_defines.h:
 
-C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_algo.h:
-
 C:/msys64/ucrt64/include/c++/16.2.0/debug/debug.h:
+
+C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_algo.h:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bits/formatfwd.h:
 
@@ -3263,6 +3284,8 @@ C:/msys64/ucrt64/include/c++/16.2.0/ostream:
 
 C:/msys64/ucrt64/include/c++/16.2.0/pstl/execution_defs.h:
 
+C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h:
+
 C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_memory_defs.h:
 
 C:/msys64/ucrt64/include/c++/16.2.0/ratio:
@@ -3365,10 +3388,6 @@ C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/math/M
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/physics/Collision.cpp:
 
-C:/msys64/ucrt64/include/c++/16.2.0/algorithm:
-
-C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h:
-
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Mesh.cpp:
 
 C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/Renderer.cpp:
@@ -3386,8 +3405,6 @@ C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/render
 C:/msys64/ucrt64/include/c++/16.2.0/bits/fstream.tcc:
 
 C:/msys64/ucrt64/include/c++/16.2.0/fstream:
-
-C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/basic_file.h:
 
 C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++io.h:
 

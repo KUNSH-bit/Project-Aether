@@ -236,6 +236,21 @@ CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.s"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\SimulatorUI.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\SimulatorUI.cpp.s
 
+CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
+CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
+CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/rendering/ImpactFlash.cpp
+CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\rendering\ImpactFlash.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\rendering\ImpactFlash.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\ImpactFlash.cpp"
+
+CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\ImpactFlash.cpp" > CMakeFiles\ProjectAether.dir\src\rendering\ImpactFlash.cpp.i
+
+CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\rendering\ImpactFlash.cpp" -o CMakeFiles\ProjectAether.dir\src\rendering\ImpactFlash.cpp.s
+
 # Object files for target ProjectAether
 ProjectAether_OBJECTS = \
 "CMakeFiles/ProjectAether.dir/src/main.cpp.obj" \
@@ -248,7 +263,8 @@ ProjectAether_OBJECTS = \
 "CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj" \
 "CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj" \
 "CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj" \
-"CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj"
+"CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj" \
+"CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj"
 
 # External object files for target ProjectAether
 ProjectAether_EXTERNAL_OBJECTS =
@@ -264,6 +280,7 @@ ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj
+ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/rendering/ImpactFlash.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/build.make
 ProjectAether.exe: libglad.a
 ProjectAether.exe: external/imgui-sfml/libImGui-SFML.a
@@ -273,7 +290,7 @@ ProjectAether.exe: C:/msys64/ucrt64/lib/libsfml-system.dll.a
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/linkLibs.rsp
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/objects1.rsp
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable ProjectAether.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable ProjectAether.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\ProjectAether.dir\link.txt --verbose=$(VERBOSE)
 	"C:\Program Files\CMake\bin\cmake.exe" -E copy_directory "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/assets" "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/build/assets"
 
