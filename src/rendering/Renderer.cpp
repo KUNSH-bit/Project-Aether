@@ -1,15 +1,16 @@
-
 #include "rendering/Renderer.hpp"
 
 #include <algorithm>
 #include <cmath>
+#include <filesystem>
 #include <iomanip>
+#include <iostream>
 #include <sstream>
 #include <string>
 
 Renderer::Renderer(unsigned int width, unsigned int height)
 
-    : window(sf::VideoMode({width, height}), "OrbitWorks - Orbital Simulator"),
+    : window(sf::VideoMode({width, height}), "Project Aether", sf::Style::Titlebar | sf::Style::Close),
       cameraPosition(0.0f, 0.0f), pixelsPerUnit(3.0f), selectedBodyId(-1),
       followSelected(false), showTrails(true), fontLoaded(false) {
   window.setFramerateLimit(60);
@@ -166,16 +167,14 @@ void Renderer::drawUI(const Simulation &simulation) {
   information << "Camera: " << (followSelected ? "FOLLOWING" : "FREE") << "\n";
   const CelBody *selected = getSelectedBody(simulation);
   if (selected != nullptr) {
-    information << "\nSELECTED BODY\n";
-    information << "Name: " << selected->name << "\n";
-    information << "Mass: " << selected->mass << "\n";
-    information << "Radius: " << selected->radius << "\n";
-    information << "Position: (" << selected->position.x << ", "
-                << selected->position.y << ", " << selected->position.z
-                << ")\n";
-    information << "Velocity: (" << selected->velocity.x << ", "
-                << selected->velocity.y << ", " << selected->velocity.z
-                << ")\n";
+    const Vec3 &p = selected->position;
+    const Vec3 &v = selected->velocity;
+    information << "\nSELECTED BODY\n"
+                << "Name: " << selected->name << "\n"
+                << "Mass: " << selected->mass << "\n"
+                << "Radius: " << selected->radius << "\n"
+                << "Position: (" << p.x << ", " << p.y << ", " << p.z << ")\n"
+                << "Velocity: (" << v.x << ", " << v.y << ", " << v.z << ")\n";
   } else {
     information << "\nSelected Body: None\n";
   }
