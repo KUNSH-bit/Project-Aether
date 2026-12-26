@@ -20,7 +20,7 @@ add_executable(ProjectAether
 
     src/math/Mat4.cpp
 
-    src/physics/CelestialBody.cpp
+    src/physics/Collision.cpp
     src/physics/Gravity.cpp
 
     src/simulation/Simulation.cpp

@@ -27,6 +27,7 @@ private:
   double accumulator = 0.0;
   double droppedTime = 0.0;
   double timeScale = 1.0;
+  bool resolveCollisions();
   unsigned long long sceneRevision = 0;
 
   bool paused = false;

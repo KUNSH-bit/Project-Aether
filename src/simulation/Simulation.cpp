@@ -1,12 +1,11 @@
 #include "simulation/Simulation.hpp"
 #include "physics/Gravity.hpp"
+#include "physics/Collision.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
-
-#include "physics/Gravity.hpp"
 
 Simulation::Simulation(double timeStep) { setTimeStep(timeStep); }
 
@@ -212,4 +211,34 @@ void Simulation::restoreSnapshot(const SimulationSnapshot &snapshot) {
   timeScale = snapshot.timeScale;
 
   paused = snapshot.paused;
+}
+
+bool Simulation::resolveCollisions() {
+  bool changed = false;
+
+  for (std::size_t i = 0; i < bodies.size();) {
+    bool mergedPair = false;
+
+    for (std::size_t j = i + 1; j < bodies.size(); ++j) {
+      if (!Physics::bodiesTouch(bodies[i], bodies[j]))
+        continue;
+
+      CelBody merged = Physics::mergeBodies(bodies[i], bodies[j]);
+      bodies[i] = merged;
+      bodies.erase(bodies.begin() + j);
+      changed = true;
+      mergedPair = true;
+      break;
+    }
+
+    if (mergedPair)
+      i = 0;
+    else
+      ++i;
+  }
+
+  if (changed)
+    ++sceneRevision;
+
+  return changed;
 }
