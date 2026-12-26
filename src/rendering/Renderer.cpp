@@ -95,7 +95,9 @@ void Renderer::releaseGLResources() {
   if (!window.isOpen())
     return;
 
-  window.setActive(true);
+  if(!window.setActive(true)) {
+    return;
+  }
   sphereMesh.reset();
   shader.reset();
 
