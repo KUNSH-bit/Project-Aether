@@ -5,8 +5,6 @@
 
 #include "physics/CelestialBody.hpp"
 
-using namespace std;
-
 struct SimulationSnapshot {
   std::vector<CelBody> bodies;
 
@@ -21,7 +19,8 @@ struct SimulationSnapshot {
 
 class Simulation {
 private:
-  vector<CelBody> bodies;
+  std::vector<CelBody> bodies;
+  std::vector<CelBody> initialBodies;
 
   double elapsedTime = 0.0;
   double timeStep = 0.01;
@@ -54,10 +53,16 @@ public:
   double getDroppedTime() const;
   double getInterpolationAlpha() const;
   double getTimeScale() const;
+  bool removeBody(int id);
+  bool updateBody(int id, const CelBody &replacement);
+  int getNextBodyId() const;
 
   void setTimeStep(double dt);
   void setTimeScale(double scale);
-  const vector<CelBody> &getBodies() const;
+  void stepOnce();
+  void reset();
+  void saveInitialState();
+  const std::vector<CelBody> &getBodies() const;
 
   SimulationSnapshot createSnapshot() const;
   void restoreSnapshot(const SimulationSnapshot &snapshot);

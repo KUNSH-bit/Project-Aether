@@ -18,5 +18,9 @@ int main() {
     const sf::Time frameTime = clock.restart();
     simulation.update(static_cast<double>(frameTime.asSeconds()));
     renderer.render(simulation,frameTime);
+    for (const auto &body : starterBodies) {
+      simulation.addBody(body);
+    }
+    simulation.saveInitialState();
   }
 }

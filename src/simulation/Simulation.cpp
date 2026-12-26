@@ -1,7 +1,9 @@
 #include "simulation/Simulation.hpp"
+#include "physics/Gravity.hpp"
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 
 #include "physics/Gravity.hpp"
@@ -11,6 +13,59 @@ Simulation::Simulation(double timeStep) { setTimeStep(timeStep); }
 void Simulation::addBody(const CelBody &body) { bodies.push_back(body); }
 
 void Simulation::simulateOneStep() {
+  Physics::velocityVerletStep(bodies, timeStep);
+  elapsedTime += timeStep;
+}
+
+int Simulation::getNextBodyId() const {
+  int nextId = 0;
+  for (const auto &body : bodies) {
+    if (body.id >= nextId)
+      nextId = body.id + 1;
+  }
+  return nextId;
+}
+
+bool Simulation::removeBody(int id) {
+  auto it = std::find_if(bodies.begin(), bodies.end(),
+                         [id](const CelBody &body) { return body.id == id; });
+  if (it == bodies.end())
+    return false;
+  bodies.erase(it);
+  return true;
+}
+
+bool Simulation::updateBody(int id, const CelBody &replacement) {
+  if (!std::isfinite(replacement.mass) || !std::isfinite(replacement.radius) ||
+      replacement.mass <= 0.0 || replacement.radius <= 0.0) {
+    return false;
+  }
+
+  for (auto &body : bodies) {
+    if (body.id == id) {
+      body = replacement;
+      body.id = id;
+      return true;
+    }
+  }
+
+  return false;
+}
+
+void Simulation::saveInitialState() { initialBodies = bodies; }
+
+void Simulation::reset() {
+  bodies = initialBodies;
+
+  elapsedTime = 0.0;
+  accumulator = 0.0;
+  paused = true;
+}
+
+void Simulation::stepOnce() {
+  if (!paused)
+    return;
+
   Physics::velocityVerletStep(bodies, timeStep);
   elapsedTime += timeStep;
 }
