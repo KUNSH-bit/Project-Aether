@@ -101,20 +101,20 @@ CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.s"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\math\Mat4.cpp" -o CMakeFiles\ProjectAether.dir\src\math\Mat4.cpp.s
 
-CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
-CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
-CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/physics/CelestialBody.cpp
-CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp"
+CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
+CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
+CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj: C:/Users/Kunsh\ Agarwal/Downloads/c++\ coding\ projects/ProjectAether/src/physics/Collision.cpp
+CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj: CMakeFiles/ProjectAether.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj -MF CMakeFiles\ProjectAether.dir\src\physics\Collision.cpp.obj.d -o CMakeFiles\ProjectAether.dir\src\physics\Collision.cpp.obj -c "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Collision.cpp"
 
-CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp" > CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.i
+CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Collision.cpp" > CMakeFiles\ProjectAether.dir\src\physics\Collision.cpp.i
 
-CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\CelestialBody.cpp" -o CMakeFiles\ProjectAether.dir\src\physics\CelestialBody.cpp.s
+CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Kunsh Agarwal\Downloads\c++ coding projects\ProjectAether\src\physics\Collision.cpp" -o CMakeFiles\ProjectAether.dir\src\physics\Collision.cpp.s
 
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj: CMakeFiles/ProjectAether.dir/flags.make
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj: CMakeFiles/ProjectAether.dir/includes_CXX.rsp
@@ -240,7 +240,7 @@ CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.s: cmake_force
 ProjectAether_OBJECTS = \
 "CMakeFiles/ProjectAether.dir/src/main.cpp.obj" \
 "CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj" \
-"CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj" \
+"CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj" \
 "CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj" \
 "CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj" \
 "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj" \
@@ -255,7 +255,7 @@ ProjectAether_EXTERNAL_OBJECTS =
 
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/main.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj
-ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj
+ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj
 ProjectAether.exe: CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj

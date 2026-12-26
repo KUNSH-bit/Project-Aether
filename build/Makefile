@@ -287,29 +287,29 @@ src/math/Mat4.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.s
 .PHONY : src/math/Mat4.cpp.s
 
-src/physics/CelestialBody.obj: src/physics/CelestialBody.cpp.obj
-.PHONY : src/physics/CelestialBody.obj
+src/physics/Collision.obj: src/physics/Collision.cpp.obj
+.PHONY : src/physics/Collision.obj
 
 # target to build an object file
-src/physics/CelestialBody.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj
-.PHONY : src/physics/CelestialBody.cpp.obj
+src/physics/Collision.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.obj
+.PHONY : src/physics/Collision.cpp.obj
 
-src/physics/CelestialBody.i: src/physics/CelestialBody.cpp.i
-.PHONY : src/physics/CelestialBody.i
+src/physics/Collision.i: src/physics/Collision.cpp.i
+.PHONY : src/physics/Collision.i
 
 # target to preprocess a source file
-src/physics/CelestialBody.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.i
-.PHONY : src/physics/CelestialBody.cpp.i
+src/physics/Collision.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.i
+.PHONY : src/physics/Collision.cpp.i
 
-src/physics/CelestialBody.s: src/physics/CelestialBody.cpp.s
-.PHONY : src/physics/CelestialBody.s
+src/physics/Collision.s: src/physics/Collision.cpp.s
+.PHONY : src/physics/Collision.s
 
 # target to generate assembly for a file
-src/physics/CelestialBody.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.s
-.PHONY : src/physics/CelestialBody.cpp.s
+src/physics/Collision.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/physics/Collision.cpp.s
+.PHONY : src/physics/Collision.cpp.s
 
 src/physics/Gravity.obj: src/physics/Gravity.cpp.obj
 .PHONY : src/physics/Gravity.obj
@@ -527,9 +527,9 @@ help:
 	@echo ... src/math/Mat4.obj
 	@echo ... src/math/Mat4.i
 	@echo ... src/math/Mat4.s
-	@echo ... src/physics/CelestialBody.obj
-	@echo ... src/physics/CelestialBody.i
-	@echo ... src/physics/CelestialBody.s
+	@echo ... src/physics/Collision.obj
+	@echo ... src/physics/Collision.i
+	@echo ... src/physics/Collision.s
 	@echo ... src/physics/Gravity.obj
 	@echo ... src/physics/Gravity.i
 	@echo ... src/physics/Gravity.s

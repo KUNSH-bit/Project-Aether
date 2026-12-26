@@ -550,9 +550,6 @@ CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stddef.h
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/syslimits.h
 
-CMakeFiles/ProjectAether.dir/src/physics/CelestialBody.cpp.obj
- C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/physics/CelestialBody.cpp
-
 CMakeFiles/ProjectAether.dir/src/physics/Gravity.cpp.obj
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/physics/Gravity.cpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/math/Vec3.hpp
