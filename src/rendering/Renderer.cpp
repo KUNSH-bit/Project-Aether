@@ -1,18 +1,16 @@
 #include "rendering/Renderer.hpp"
-#include "rendering/Shader.hpp"
-#include <SFML/Window/Context.hpp>
-#include <glad/gl.h>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <limits>
 #include <sstream>
 #include <stdexcept>
-#include <string>
+#include <vector>
+
+#include <SFML/Window/Context.hpp>
 
 namespace {
 sf::ContextSettings createOpenGLSettings() {
@@ -25,7 +23,6 @@ sf::ContextSettings createOpenGLSettings() {
   settings.majorVersion = 3;
   settings.minorVersion = 3;
 
-  // Compatibility profile for SFML's graphics module.
   settings.attributeFlags = sf::ContextSettings::Default;
 
   return settings;
@@ -43,17 +40,14 @@ Renderer::Renderer(unsigned int width, unsigned int height)
              createOpenGLSettings()),
       selectedBodyId(-1), followSelected(false), showTrails(true),
       fontLoaded(false) {
-  // Activate the OpenGL context.
   if (!window.setActive(true)) {
     throw std::runtime_error("Failed to activate OpenGL context.");
   }
 
-  // Initialize GLAD.
   if (!gladLoadGL(loadOpenGLFunction)) {
     throw std::runtime_error("Failed to initialize GLAD.");
   }
 
-  // Verify OpenGL initialization.
   std::cout << "\n========== OpenGL Information ==========\n";
 
   std::cout << "OpenGL Version: "
@@ -70,44 +64,86 @@ Renderer::Renderer(unsigned int width, unsigned int height)
   window.setFramerateLimit(60);
 
   fontLoaded = font.openFromFile("assets/fonts/DejaVuSans.ttf");
-  Shader testShader("assets/shaders/basic.vert", "assets/shaders/basic.frag");
+
+  if (!fontLoaded) {
+    std::cerr << "Warning: Failed to load UI font.\n";
+  }
+
+  shader = std::make_unique<Shader>("assets/shaders/basic.vert",
+                                    "assets/shaders/basic.frag");
+
+  sphereMesh.reset(Mesh::createSphere(48, 32));
+
+  glGenVertexArrays(1, &trailVAO);
+  glGenBuffers(1, &trailVBO);
+  glBindVertexArray(trailVAO);
+  glBindBuffer(GL_ARRAY_BUFFER, trailVBO);
+  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+  glEnableVertexAttribArray(0);
+  glBindVertexArray(0);
+  glBindBuffer(GL_ARRAY_BUFFER, 0);
+  glEnable(GL_DEPTH_TEST);
+  glDepthFunc(GL_LESS);
+  glEnable(GL_CULL_FACE);
+  glCullFace(GL_BACK);
+  glFrontFace(GL_CCW);
+  glEnable(GL_BLEND);
+  glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }
+
+Renderer::~Renderer() {
+  if (window.isOpen()) {
+    window.setActive(true);
+
+    if (trailVBO)
+      glDeleteBuffers(1, &trailVBO);
+
+    if (trailVAO)
+      glDeleteVertexArrays(1, &trailVAO);
+  }
+
+}
+
+bool Renderer::isOpen() const { return window.isOpen(); }
 
 std::optional<ProjectedPoint> Renderer::project(const Vec3 &position) const {
   return camera.project(position, window.getSize());
 }
+
 float Renderer::getVisualRadius(const CelBody &body,
                                 const ProjectedPoint &point) const {
   return std::max(4.0f, static_cast<float>(body.radius * point.pixelsPerUnit));
 }
 
-bool Renderer::isOpen() const { return window.isOpen(); }
-sf::Vector2f Renderer::worldToScreen(const Vec3 &position) const {
-  const sf::Vector2u windowSize = window.getSize();
-  const float screenX =
-      static_cast<float>(windowSize.x) / 2.0f +
-      (static_cast<float>(position.x) - cameraPosition.x) * pixelsPerUnit;
-  const float screenY =
-      static_cast<float>(windowSize.y) / 2.0f -
-      (static_cast<float>(position.y) - cameraPosition.y) * pixelsPerUnit;
-  return {screenX, screenY};
+Mat4 Renderer::getViewMatrix() const {
+  return Mat4::view(camera.getPosition(), camera.getRight(), camera.getUp(),
+                    camera.getForward());
+}
+
+Mat4 Renderer::getProjectionMatrix() const {
+  const sf::Vector2u size = window.getSize();
+
+  const float aspect = static_cast<float>(size.x) / static_cast<float>(size.y);
+
+  return Mat4::perspective(static_cast<float>(camera.getFov()), aspect, 0.1f,
+                           10000.0f);
 }
 
 void Renderer::updateTrails(const Simulation &simulation) {
-  if (!showTrails) {
+  if (!showTrails)
     return;
-  }
-  const auto &bodies = simulation.getBodies();
-  for (const CelBody &body : bodies) {
+
+  for (const CelBody &body : simulation.getBodies()) {
     auto &history = trails[body.id];
     if (history.empty()) {
       history.push_back(body.position);
       continue;
     }
     const Vec3 difference = body.position - history.back();
-    const double distanceSquared = difference.lengthSquared();
+
     const double minimumDistance = 0.5;
-    if (distanceSquared >= minimumDistance * minimumDistance) {
+
+    if (difference.lengthSquared() >= minimumDistance * minimumDistance) {
       history.push_back(body.position);
     }
     while (history.size() > MaxTrailPoints) {
@@ -116,68 +152,98 @@ void Renderer::updateTrails(const Simulation &simulation) {
   }
 }
 
-void Renderer::drawTrails() {
-  if (!showTrails)
+void Renderer::drawGLBodies(const Simulation &simulation) {
+  if (!shader || !sphereMesh)
     return;
-  for (const auto &[id, history] : trails) {
-    if (history.size() < 2)
-      continue;
-    bool hasPrevious = false;
-    sf::Vector2f previous{};
-    for (std::size_t i = 0; i < history.size(); ++i) {
-      const auto point = project(history[i]);
-      if (!point) {
-        hasPrevious = false;
-        continue;
-      }
-      if (hasPrevious) {
-        const auto alpha =
-            static_cast<std::uint8_t>(40 + 180 * i / history.size());
-        const sf::Color color(75, 160, 255, alpha);
-        const sf::Vertex segment[] = {sf::Vertex(previous, color),
-                                      sf::Vertex(point->screen, color)};
-        window.draw(segment, 2, sf::PrimitiveType::Lines);
-      }
-      previous = point->screen;
-      hasPrevious = true;
+
+  shader->use();
+
+  const Mat4 view = getViewMatrix();
+  const Mat4 projection = getProjectionMatrix();
+
+  shader->setInt("uUseLighting", 1);
+
+  for (const CelBody &body : simulation.getBodies()) {
+    const Vec3 scaleValue{std::max(body.radius, 1.0),
+                          std::max(body.radius, 1.0),
+                          std::max(body.radius, 1.0)};
+
+    const Mat4 model =
+        Mat4::translation(body.position) * Mat4::scale(scaleValue);
+
+    const Mat4 mvp = projection * view * model;
+
+    shader->setMat4("uModel", model.valuePtr());
+    shader->setMat4("uMVP", mvp.valuePtr());
+
+    const bool star = body.mass >= 100.0;
+
+    if (star) {
+      shader->setVec4("uColor", 1.0f, 0.67f, 0.20f, 1.0f);
+    } else {
+      shader->setVec4("uColor", 0.20f, 0.48f, 0.95f, 1.0f);
     }
+
+    sphereMesh->draw();
   }
 }
 
-void Renderer::drawBody(const CelBody &body) {
+void Renderer::drawGLTrails() {
+  if (!showTrails || trails.empty())
+    return;
+  if (!shader)
+    return;
+  shader->use();
+  const Mat4 identity = Mat4::identity();
+  const Mat4 mvp = getProjectionMatrix() * getViewMatrix();
+  shader->setMat4("uModel", identity.valuePtr());
+  shader->setMat4("uMVP", mvp.valuePtr());
+  shader->setInt("uUseLighting", 0);
+  glBindVertexArray(trailVAO);
+  glBindBuffer(GL_ARRAY_BUFFER, trailVBO);
+  glDepthMask(GL_FALSE);
+
+  for (const auto &[id, history] : trails) {
+    if (history.size() < 2)
+      continue;
+
+    std::vector<float> positions;
+    positions.reserve(history.size() * 3);
+
+    for (const Vec3 &point : history) {
+      positions.push_back(static_cast<float>(point.x));
+      positions.push_back(static_cast<float>(point.y));
+      positions.push_back(static_cast<float>(point.z));
+    }
+
+    glBufferData(GL_ARRAY_BUFFER,
+                 static_cast<GLsizeiptr>(positions.size() * sizeof(float)),
+                 positions.data(), GL_DYNAMIC_DRAW);
+
+    const float alpha = 0.75f;
+
+    shader->setVec4("uColor", 0.29f, 0.63f, 1.0f, alpha);
+
+    glDrawArrays(GL_LINE_STRIP, 0, static_cast<GLsizei>(history.size()));
+  }
+
+  glDepthMask(GL_TRUE);
+
+  glBindVertexArray(0);
+  glBindBuffer(GL_ARRAY_BUFFER, 0);
+}
+
+void Renderer::drawBodyOverlay(const CelBody &body) {
   const auto point = project(body.position);
+
   if (!point)
     return;
 
-  const float r = getVisualRadius(body, *point);
-  const bool star = body.mass >= 100.0;
-
-  sf::CircleShape glow(r * 1.6f, 48);
-  glow.setOrigin({r * 1.6f, r * 1.6f});
-  glow.setPosition(point->screen);
-  glow.setFillColor(star ? sf::Color(255, 170, 50, 45)
-                         : sf::Color(75, 160, 255, 40));
-  window.draw(glow);
-
-  sf::CircleShape sphere(r, 64);
-  sphere.setOrigin({r, r});
-  sphere.setPosition(point->screen);
-  sphere.setFillColor(star ? sf::Color(255, 190, 70) : sf::Color(75, 160, 255));
-  sphere.setOutlineColor(star ? sf::Color(255, 225, 140)
-                              : sf::Color(150, 205, 255));
-  sphere.setOutlineThickness(1.0f);
-  window.draw(sphere);
-
-  const float h = r * 0.28f;
-  sf::CircleShape highlight(h, 32);
-  highlight.setOrigin({h, h});
-  highlight.setPosition(
-      {point->screen.x - r * 0.3f, point->screen.y - r * 0.3f});
-  highlight.setFillColor(sf::Color(255, 255, 255, 75));
-  window.draw(highlight);
+  const float radius = getVisualRadius(body, *point);
 
   if (body.id == selectedBodyId) {
-    const float ringRadius = r + 7.0f;
+    const float ringRadius = radius + 7.0f;
+
     sf::CircleShape ring(ringRadius, 64);
     ring.setOrigin({ringRadius, ringRadius});
     ring.setPosition(point->screen);
@@ -189,8 +255,12 @@ void Renderer::drawBody(const CelBody &body) {
 
   if (fontLoaded) {
     sf::Text label(font, body.name, 14);
-    label.setPosition({point->screen.x + r + 7.0f, point->screen.y - 10.0f});
+
+    label.setPosition(
+        {point->screen.x + radius + 7.0f, point->screen.y - 10.0f});
+
     label.setFillColor(sf::Color(220, 225, 240));
+
     window.draw(label);
   }
 }
@@ -198,9 +268,10 @@ void Renderer::drawBody(const CelBody &body) {
 void Renderer::selectBodyAt(sf::Vector2f mousePosition,
                             const Simulation &simulation) {
   int bestId = -1;
+
   double bestDepth = std::numeric_limits<double>::infinity();
 
-  for (const auto &body : simulation.getBodies()) {
+  for (const CelBody &body : simulation.getBodies()) {
     const auto point = project(body.position);
     if (!point)
       continue;
@@ -221,19 +292,17 @@ void Renderer::selectBodyAt(sf::Vector2f mousePosition,
 }
 
 const CelBody *Renderer::getSelectedBody(const Simulation &simulation) const {
-  const auto &bodies = simulation.getBodies();
-  for (const CelBody &body : bodies) {
-    if (body.id == selectedBodyId) {
+  for (const CelBody &body : simulation.getBodies()) {
+    if (body.id == selectedBodyId)
       return &body;
-    }
   }
   return nullptr;
 }
 
 void Renderer::updateCamera(const Simulation &simulation) {
-  if (!followSelected) {
+  if (!followSelected)
     return;
-  }
+
   const CelBody *selected = getSelectedBody(simulation);
   if (!selected) {
     followSelected = false;
@@ -243,9 +312,8 @@ void Renderer::updateCamera(const Simulation &simulation) {
 }
 
 void Renderer::drawUI(const Simulation &simulation) {
-  if (!fontLoaded) {
+  if (!fontLoaded)
     return;
-  }
   std::ostringstream information;
   information << std::fixed << std::setprecision(3);
   information << "Project Aether\n";
@@ -256,15 +324,18 @@ void Renderer::drawUI(const Simulation &simulation) {
   information << "Trails: " << (showTrails ? "ON" : "OFF") << "\n";
   information << "Camera: " << (followSelected ? "FOLLOWING" : "FREE") << "\n";
   const CelBody *selected = getSelectedBody(simulation);
-  if (selected != nullptr) {
+
+  if (selected) {
     const Vec3 &p = selected->position;
     const Vec3 &v = selected->velocity;
-    information << "\nSELECTED BODY\n"
-                << "Name: " << selected->name << "\n"
-                << "Mass: " << selected->mass << "\n"
-                << "Radius: " << selected->radius << "\n"
-                << "Position: (" << p.x << ", " << p.y << ", " << p.z << ")\n"
-                << "Velocity: (" << v.x << ", " << v.y << ", " << v.z << ")\n";
+    information << "\nSELECTED BODY\n";
+    information << "Name: " << selected->name << "\n";
+    information << "Mass: " << selected->mass << "\n";
+    information << "Radius: " << selected->radius << "\n";
+
+    information << "Position: (" << p.x << ", " << p.y << ", " << p.z << ")\n";
+
+    information << "Velocity: (" << v.x << ", " << v.y << ", " << v.z << ")\n";
   } else {
     information << "\nSelected Body: None\n";
   }
@@ -338,9 +409,8 @@ void Renderer::processEvents(Simulation &simulation) {
         followSelected = false;
         break;
       case K::F:
-        if (selectedBodyId != -1) {
+        if (selectedBodyId != -1)
           followSelected = !followSelected;
-        }
         break;
       case K::Escape:
         selectedBodyId = -1;
@@ -354,7 +424,6 @@ void Renderer::processEvents(Simulation &simulation) {
       }
     } else if (const auto *mouse =
                    event->getIf<sf::Event::MouseButtonPressed>()) {
-
       if (mouse->button == sf::Mouse::Button::Left) {
         selectBodyAt({static_cast<float>(mouse->position.x),
                       static_cast<float>(mouse->position.y)},
@@ -366,11 +435,9 @@ void Renderer::processEvents(Simulation &simulation) {
       }
     } else if (const auto *mouse =
                    event->getIf<sf::Event::MouseButtonReleased>()) {
-
       if (mouse->button == sf::Mouse::Button::Right)
         rightDragging = false;
     } else if (const auto *move = event->getIf<sf::Event::MouseMoved>()) {
-
       if (rightDragging) {
         const auto delta = move->position - lastMousePosition;
         camera.orbit(-delta.x * 0.006, -delta.y * 0.006);
@@ -378,9 +445,9 @@ void Renderer::processEvents(Simulation &simulation) {
       }
     } else if (const auto *wheel =
                    event->getIf<sf::Event::MouseWheelScrolled>()) {
-
-      if (wheel->wheel == sf::Mouse::Wheel::Vertical)
+      if (wheel->wheel == sf::Mouse::Wheel::Vertical) {
         camera.zoom(std::pow(1.15, -wheel->delta));
+      }
     } else if (event->is<sf::Event::FocusLost>()) {
       rightDragging = false;
     }
@@ -388,20 +455,25 @@ void Renderer::processEvents(Simulation &simulation) {
 }
 
 void Renderer::render(const Simulation &simulation) {
-  window.clear(sf::Color(8, 10, 18));
   updateCamera(simulation);
   updateTrails(simulation);
-  drawTrails();
-  std::vector<std::pair<double, const CelBody *>> visible;
-  for (const auto &body : simulation.getBodies()) {
-    if (const auto point = project(body.position)) {
-      visible.emplace_back(point->depth, &body);
-    }
-  }
-  std::sort(visible.begin(), visible.end(),
-            [](const auto &a, const auto &b) { return a.first > b.first; });
-  for (const auto &entry : visible) {
-    drawBody(*entry.second);
+  const sf::Vector2u size = window.getSize();
+  if (size.x == 0 || size.y == 0)
+    return;
+  window.clear(sf::Color(8, 10, 18));
+  glViewport(0, 0, static_cast<GLsizei>(size.x), static_cast<GLsizei>(size.y));
+  glEnable(GL_DEPTH_TEST);
+  glDepthFunc(GL_LESS);
+  glEnable(GL_CULL_FACE);
+  glCullFace(GL_BACK);
+  glEnable(GL_BLEND);
+  glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+  glClear(GL_DEPTH_BUFFER_BIT);
+  drawGLBodies(simulation);
+  drawGLTrails();
+  window.resetGLStates();
+  for (const CelBody &body : simulation.getBodies()) {
+    drawBodyOverlay(body);
   }
   drawUI(simulation);
   window.display();
