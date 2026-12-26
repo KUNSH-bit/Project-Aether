@@ -15,6 +15,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj"
   "CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj.d"
+  "CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj"
+  "CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj"
   "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj.d"
   "CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj"

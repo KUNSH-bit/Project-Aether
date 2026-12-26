@@ -347,6 +347,7 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Camera3D.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Mesh.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Shader.hpp \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/Simulation.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/SimulatorUI.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/SceneFactory.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/SceneFactory.hpp
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/Simulation.hpp

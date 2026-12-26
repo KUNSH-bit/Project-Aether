@@ -16,6 +16,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/rendering/Mesh.cpp" "CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/rendering/Renderer.cpp" "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/rendering/Shader.cpp" "CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj.d"
+  "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/rendering/SimulatorUI.cpp" "CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/simulation/SceneFactory.cpp" "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/simulation/SceneFactory.cpp.obj.d"
   "C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/src/simulation/Simulation.cpp" "CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj" "gcc" "CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj.d"
   )
