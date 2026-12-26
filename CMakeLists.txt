@@ -19,6 +19,7 @@ add_executable(ProjectAether
     src/simulation/SceneFactory.cpp
 
     src/rendering/Renderer.cpp
+    src/rendering/Camera3D.cpp
 
 )
 
