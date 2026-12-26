@@ -33,7 +33,7 @@ private:
   bool paused = false;
 
   static constexpr double MaxFrameDelta = 0.25;
-  static constexpr std::size_t MaxSubstepsPerFrame = 8;
+  static constexpr std::size_t MaxSubstepsPerFrame = 1024;
 
   void simulateOneStep();
 

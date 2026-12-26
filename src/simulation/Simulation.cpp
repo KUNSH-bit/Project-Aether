@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iostream>
 #include <limits>
 #include <stdexcept>
 
@@ -214,6 +215,7 @@ void Simulation::restoreSnapshot(const SimulationSnapshot &snapshot) {
 }
 
 bool Simulation::resolveCollisions() {
+  std::cout << "Collision check. Bodies: " << bodies.size() << '\n';
   bool changed = false;
 
   for (std::size_t i = 0; i < bodies.size();) {
@@ -224,6 +226,7 @@ bool Simulation::resolveCollisions() {
         continue;
 
       CelBody merged = Physics::mergeBodies(bodies[i], bodies[j]);
+      std::cout << "Combining: "<< std::endl;
       bodies[i] = merged;
       bodies.erase(bodies.begin() + j);
       changed = true;
@@ -239,6 +242,6 @@ bool Simulation::resolveCollisions() {
 
   if (changed)
     ++sceneRevision;
-
+  std::cout << "Collision check 2. Bodies: " << bodies.size() << '\n';
   return changed;
 }
