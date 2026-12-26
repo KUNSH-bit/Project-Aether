@@ -395,7 +395,7 @@ void Renderer::processEvents(Simulation &simulation) {
       case K::Equal:
       case K::Add:
         simulation.setTimeScale(
-            currentScale == 0.0 ? 0.125 : std::min(currentScale * 2.0, 64.0));
+            currentScale == 0.0 ? 0.125 : std::min(currentScale * 2.0, 10000.0));
         break;
       case K::Hyphen:
       case K::Subtract:
