@@ -197,29 +197,29 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
-src/math/Vec3.obj: src/math/Vec3.cpp.obj
-.PHONY : src/math/Vec3.obj
+src/math/Mat4.obj: src/math/Mat4.cpp.obj
+.PHONY : src/math/Mat4.obj
 
 # target to build an object file
-src/math/Vec3.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/math/Vec3.cpp.obj
-.PHONY : src/math/Vec3.cpp.obj
+src/math/Mat4.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.obj
+.PHONY : src/math/Mat4.cpp.obj
 
-src/math/Vec3.i: src/math/Vec3.cpp.i
-.PHONY : src/math/Vec3.i
+src/math/Mat4.i: src/math/Mat4.cpp.i
+.PHONY : src/math/Mat4.i
 
 # target to preprocess a source file
-src/math/Vec3.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/math/Vec3.cpp.i
-.PHONY : src/math/Vec3.cpp.i
+src/math/Mat4.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.i
+.PHONY : src/math/Mat4.cpp.i
 
-src/math/Vec3.s: src/math/Vec3.cpp.s
-.PHONY : src/math/Vec3.s
+src/math/Mat4.s: src/math/Mat4.cpp.s
+.PHONY : src/math/Mat4.s
 
 # target to generate assembly for a file
-src/math/Vec3.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/math/Vec3.cpp.s
-.PHONY : src/math/Vec3.cpp.s
+src/math/Mat4.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/math/Mat4.cpp.s
+.PHONY : src/math/Mat4.cpp.s
 
 src/physics/CelestialBody.obj: src/physics/CelestialBody.cpp.obj
 .PHONY : src/physics/CelestialBody.obj
@@ -292,6 +292,30 @@ src/rendering/Camera3D.s: src/rendering/Camera3D.cpp.s
 src/rendering/Camera3D.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Camera3D.cpp.s
 .PHONY : src/rendering/Camera3D.cpp.s
+
+src/rendering/Mesh.obj: src/rendering/Mesh.cpp.obj
+.PHONY : src/rendering/Mesh.obj
+
+# target to build an object file
+src/rendering/Mesh.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.obj
+.PHONY : src/rendering/Mesh.cpp.obj
+
+src/rendering/Mesh.i: src/rendering/Mesh.cpp.i
+.PHONY : src/rendering/Mesh.i
+
+# target to preprocess a source file
+src/rendering/Mesh.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.i
+.PHONY : src/rendering/Mesh.cpp.i
+
+src/rendering/Mesh.s: src/rendering/Mesh.cpp.s
+.PHONY : src/rendering/Mesh.s
+
+# target to generate assembly for a file
+src/rendering/Mesh.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Mesh.cpp.s
+.PHONY : src/rendering/Mesh.cpp.s
 
 src/rendering/Renderer.obj: src/rendering/Renderer.cpp.obj
 .PHONY : src/rendering/Renderer.obj
@@ -405,9 +429,9 @@ help:
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
-	@echo ... src/math/Vec3.obj
-	@echo ... src/math/Vec3.i
-	@echo ... src/math/Vec3.s
+	@echo ... src/math/Mat4.obj
+	@echo ... src/math/Mat4.i
+	@echo ... src/math/Mat4.s
 	@echo ... src/physics/CelestialBody.obj
 	@echo ... src/physics/CelestialBody.i
 	@echo ... src/physics/CelestialBody.s
@@ -417,6 +441,9 @@ help:
 	@echo ... src/rendering/Camera3D.obj
 	@echo ... src/rendering/Camera3D.i
 	@echo ... src/rendering/Camera3D.s
+	@echo ... src/rendering/Mesh.obj
+	@echo ... src/rendering/Mesh.i
+	@echo ... src/rendering/Mesh.s
 	@echo ... src/rendering/Renderer.obj
 	@echo ... src/rendering/Renderer.i
 	@echo ... src/rendering/Renderer.s
