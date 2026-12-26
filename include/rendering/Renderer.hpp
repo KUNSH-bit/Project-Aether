@@ -56,6 +56,8 @@ private:
   void updateCamera(const Simulation &simulation);
   void drawUI(const Simulation &simulation);
   void releaseGLResources();
+  bool imguiInitialized = false;
+  void drawImGuiUI(const Simulation &simulation);
 
 public:
   Renderer(unsigned int width = 1280, unsigned int height = 720);
@@ -65,5 +67,5 @@ public:
   Renderer &operator=(const Renderer &) = delete;
   bool isOpen() const;
   void processEvents(Simulation &simulation);
-  void render(const Simulation &simulation);
+  void render(const Simulation &simulation, sf::Time frameTime);
 };

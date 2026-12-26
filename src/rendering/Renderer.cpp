@@ -11,6 +11,8 @@
 #include <vector>
 
 #include <SFML/Window/Context.hpp>
+#include <imgui.h>
+#include <imgui-SFML.h>
 
 namespace {
 sf::ContextSettings createOpenGLSettings() {
@@ -69,6 +71,11 @@ Renderer::Renderer(unsigned int width, unsigned int height)
     std::cerr << "Warning: Failed to load UI font.\n";
   }
 
+  ImGui::SFML::Init(window);
+  imguiInitialized = true;
+  ImGui::StyleColorsDark();
+  ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+
   shader = std::make_unique<Shader>("assets/shaders/basic.vert",
                                     "assets/shaders/basic.frag");
 
@@ -104,6 +111,11 @@ void Renderer::releaseGLResources() {
   if (trailVBO) {
     glDeleteBuffers(1, &trailVBO);
     trailVBO = 0;
+  }
+
+  if (imguiInitialized) {
+    ImGui::SFML::Shutdown(window);
+    imguiInitialized = false;
   }
 
   if (trailVAO) {
@@ -364,10 +376,13 @@ void Renderer::drawUI(const Simulation &simulation) {
 
 void Renderer::processEvents(Simulation &simulation) {
   while (const auto event = window.pollEvent()) {
+    ImGui::SFML::ProcessEvent(window, *event);
     if (event->is<sf::Event::Closed>()) {
       releaseGLResources();
       window.close();
     } else if (const auto *key = event->getIf<sf::Event::KeyPressed>()) {
+      if (ImGui::GetIO().WantCaptureKeyboard)
+        continue;
       using K = sf::Keyboard::Key;
       const double currentScale = simulation.getTimeScale();
       switch (key->code) {
@@ -435,14 +450,16 @@ void Renderer::processEvents(Simulation &simulation) {
       }
     } else if (const auto *mouse =
                    event->getIf<sf::Event::MouseButtonPressed>()) {
-      if (mouse->button == sf::Mouse::Button::Left) {
-        selectBodyAt({static_cast<float>(mouse->position.x),
-                      static_cast<float>(mouse->position.y)},
-                     simulation);
-      }
-      if (mouse->button == sf::Mouse::Button::Right) {
-        rightDragging = true;
-        lastMousePosition = mouse->position;
+      if (!ImGui::GetIO().WantCaptureMouse) {
+        if (mouse->button == sf::Mouse::Button::Left) {
+          selectBodyAt({static_cast<float>(mouse->position.x),
+                        static_cast<float>(mouse->position.y)},
+                       simulation);
+        }
+        if (mouse->button == sf::Mouse::Button::Right) {
+          rightDragging = true;
+          lastMousePosition = mouse->position;
+        }
       }
     } else if (const auto *mouse =
                    event->getIf<sf::Event::MouseButtonReleased>()) {
@@ -456,7 +473,8 @@ void Renderer::processEvents(Simulation &simulation) {
       }
     } else if (const auto *wheel =
                    event->getIf<sf::Event::MouseWheelScrolled>()) {
-      if (wheel->wheel == sf::Mouse::Wheel::Vertical) {
+      if (!ImGui::GetIO().WantCaptureMouse &&
+          wheel->wheel == sf::Mouse::Wheel::Vertical) {
         camera.zoom(std::pow(1.15, -wheel->delta));
       }
     } else if (event->is<sf::Event::FocusLost>()) {
@@ -465,7 +483,23 @@ void Renderer::processEvents(Simulation &simulation) {
   }
 }
 
-void Renderer::render(const Simulation &simulation) {
+void Renderer::drawImGuiUI(const Simulation &simulation) {
+  ImGui::SetNextWindowSize(ImVec2(360.0f, 190.0f), ImGuiCond_FirstUseEver);
+  ImGui::Begin("Project Aether");
+  ImGui::TextUnformatted("Interactive Simulator");
+  ImGui::Separator();
+  ImGui::Text("Celestial Bodies: %zu", simulation.getBodies().size());
+  ImGui::Text("Simulation Time: %.3f", simulation.getElapsedTime());
+  ImGui::Text("Time Scale: %.2fx", simulation.getTimeScale());
+  ImGui::Text("Simulation State: %s",
+              simulation.isPaused() ? "PAUSED" : "RUNNING");
+  ImGui::Separator();
+  ImGui::TextUnformatted("ImGui integration successful.");
+  ImGui::End();
+}
+
+void Renderer::render(const Simulation &simulation, sf::Time frameTime) {
+  ImGui::SFML::Update(window, frameTime);
   updateCamera(simulation);
   updateTrails(simulation);
   const sf::Vector2u size = window.getSize();
@@ -487,5 +521,7 @@ void Renderer::render(const Simulation &simulation) {
     drawBodyOverlay(body);
   }
   drawUI(simulation);
+  drawImGuiUI(simulation);
+  ImGui::SFML::Render(window);
   window.display();
 }
