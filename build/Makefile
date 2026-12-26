@@ -317,6 +317,30 @@ src/rendering/Renderer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.s
 .PHONY : src/rendering/Renderer.cpp.s
 
+src/rendering/Shader.obj: src/rendering/Shader.cpp.obj
+.PHONY : src/rendering/Shader.obj
+
+# target to build an object file
+src/rendering/Shader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.obj
+.PHONY : src/rendering/Shader.cpp.obj
+
+src/rendering/Shader.i: src/rendering/Shader.cpp.i
+.PHONY : src/rendering/Shader.i
+
+# target to preprocess a source file
+src/rendering/Shader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.i
+.PHONY : src/rendering/Shader.cpp.i
+
+src/rendering/Shader.s: src/rendering/Shader.cpp.s
+.PHONY : src/rendering/Shader.s
+
+# target to generate assembly for a file
+src/rendering/Shader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ProjectAether.dir\build.make CMakeFiles/ProjectAether.dir/src/rendering/Shader.cpp.s
+.PHONY : src/rendering/Shader.cpp.s
+
 src/simulation/SceneFactory.obj: src/simulation/SceneFactory.cpp.obj
 .PHONY : src/simulation/SceneFactory.obj
 
@@ -396,6 +420,9 @@ help:
 	@echo ... src/rendering/Renderer.obj
 	@echo ... src/rendering/Renderer.i
 	@echo ... src/rendering/Renderer.s
+	@echo ... src/rendering/Shader.obj
+	@echo ... src/rendering/Shader.i
+	@echo ... src/rendering/Shader.s
 	@echo ... src/simulation/SceneFactory.obj
 	@echo ... src/simulation/SceneFactory.i
 	@echo ... src/simulation/SceneFactory.s
