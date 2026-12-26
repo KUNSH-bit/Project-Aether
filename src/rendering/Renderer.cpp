@@ -1,4 +1,6 @@
 #include "rendering/Renderer.hpp"
+#include <SFML/Window/Context.hpp>
+#include <glad/gl.h>
 
 #include <algorithm>
 #include <cmath>
@@ -8,18 +10,67 @@
 #include <iostream>
 #include <limits>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 
+namespace {
+sf::ContextSettings createOpenGLSettings() {
+  sf::ContextSettings settings;
+
+  settings.depthBits = 24;
+  settings.stencilBits = 8;
+  settings.antiAliasingLevel = 4;
+
+  settings.majorVersion = 3;
+  settings.minorVersion = 3;
+
+  // Compatibility profile for SFML's graphics module.
+  settings.attributeFlags = sf::ContextSettings::Default;
+
+  return settings;
+}
+
+GLADapiproc loadOpenGLFunction(const char *name) {
+  return reinterpret_cast<GLADapiproc>(sf::Context::getFunction(name));
+}
+} // namespace
 
 Renderer::Renderer(unsigned int width, unsigned int height)
 
     : window(sf::VideoMode({width, height}), "Project Aether",
-             sf::Style::Titlebar | sf::Style::Close),
+             sf::Style::Titlebar | sf::Style::Close, sf::State::Windowed,
+             createOpenGLSettings()),
       selectedBodyId(-1), followSelected(false), showTrails(true),
       fontLoaded(false) {
+  // Activate the OpenGL context.
+  if (!window.setActive(true)) {
+    throw std::runtime_error("Failed to activate OpenGL context.");
+  }
+
+  // Initialize GLAD.
+  if (!gladLoadGL(loadOpenGLFunction)) {
+    throw std::runtime_error("Failed to initialize GLAD.");
+  }
+
+  // Verify OpenGL initialization.
+  std::cout << "\n========== OpenGL Information ==========\n";
+
+  std::cout << "OpenGL Version: "
+            << reinterpret_cast<const char *>(glGetString(GL_VERSION)) << '\n';
+
+  std::cout << "GPU Vendor: "
+            << reinterpret_cast<const char *>(glGetString(GL_VENDOR)) << '\n';
+
+  std::cout << "GPU Renderer: "
+            << reinterpret_cast<const char *>(glGetString(GL_RENDERER)) << '\n';
+
+  std::cout << "========================================\n\n";
+
   window.setFramerateLimit(60);
+
   fontLoaded = font.openFromFile("assets/fonts/DejaVuSans.ttf");
 }
+
 std::optional<ProjectedPoint> Renderer::project(const Vec3 &position) const {
   return camera.project(position, window.getSize());
 }
