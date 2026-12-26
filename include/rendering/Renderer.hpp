@@ -7,6 +7,9 @@
 #include <memory>
 #include <optional>
 #include <unordered_map>
+#include <deque>
+#include <unordered_map>
+#include <vector>
 
 #include "math/Mat4.hpp"
 #include "rendering/Camera3D.hpp"
@@ -14,6 +17,7 @@
 #include "rendering/Shader.hpp"
 #include "rendering/SimulatorUI.hpp"
 #include "simulation/Simulation.hpp"
+#include "rendering/ImpactFlash.hpp"
 
 class Renderer {
 private:
@@ -40,6 +44,11 @@ private:
 
   bool rightDragging = false;
   sf::Vector2i lastMousePosition;
+  std::vector<ImpactFlash> impactFlashes;
+  void updateTrails(const Simulation &simulation);
+  void drawGLBodies(const Simulation &simulation);
+  void drawImpactFlashes();
+  void drawGLTrails();
 
   std::optional<ProjectedPoint> project(const Vec3 &position) const;
 
@@ -71,5 +80,7 @@ public:
   Renderer &operator=(const Renderer &) = delete;
   bool isOpen() const;
   void processEvents(Simulation &simulation);
+  void addImpactFlash(const CollisionEvent &event);
+  void updateImpactFlashes(double frameDelta);
   void render(Simulation& simulation, sf::Time frameTime);
 };

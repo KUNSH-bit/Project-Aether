@@ -1,6 +1,8 @@
 #include "simulation/Simulation.hpp"
-#include "physics/Gravity.hpp"
 #include "physics/Collision.hpp"
+#include "physics/CollisionEvent.hpp"
+#include "physics/Gravity.hpp"
+
 
 #include <algorithm>
 #include <cmath>
@@ -57,6 +59,8 @@ void Simulation::saveInitialState() { initialBodies = bodies; }
 
 void Simulation::reset() {
   bodies = initialBodies;
+  collisionEvents.clear();
+  // impactFlashes.clear();
 
   elapsedTime = 0.0;
   accumulator = 0.0;
@@ -227,7 +231,13 @@ bool Simulation::resolveCollisions() {
         continue;
       }
 
-      bodies[i] = Physics::mergeBodies(bodies[i], bodies[j]);
+      auto merged = Physics::mergeBodies(bodies[i], bodies[j]);
+
+      collisionEvents.push_back(CollisionEvent{bodies[i].name, bodies[j].name,
+                                               merged.position, elapsedTime,
+                                               merged.mass});
+
+      bodies[i] = merged;
       bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(j));
       changed = true;
       mergedAny = true;

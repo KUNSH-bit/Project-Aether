@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "physics/CelestialBody.hpp"
+#include "physics/CollisionEvent.hpp"
 
 struct SimulationSnapshot {
   std::vector<CelBody> bodies;
@@ -21,6 +22,7 @@ class Simulation {
 private:
   std::vector<CelBody> bodies;
   std::vector<CelBody> initialBodies;
+  std::vector<CollisionEvent> collisionEvents;
 
   double elapsedTime = 0.0;
   double timeStep = 0.01;
@@ -66,6 +68,8 @@ public:
   void reset();
   void saveInitialState();
   const std::vector<CelBody> &getBodies() const;
+  const std::vector<CollisionEvent> &getCollisionEvents() const;
+  void clearCollisionEvents();
 
   SimulationSnapshot createSnapshot() const;
   void restoreSnapshot(const SimulationSnapshot &snapshot);
