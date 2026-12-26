@@ -55,6 +55,7 @@ private:
   const CelBody *getSelectedBody(const Simulation &simulation) const;
   void updateCamera(const Simulation &simulation);
   void drawUI(const Simulation &simulation);
+  void releaseGLResources();
 
 public:
   Renderer(unsigned int width = 1280, unsigned int height = 720);

@@ -91,18 +91,26 @@ Renderer::Renderer(unsigned int width, unsigned int height)
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }
 
-Renderer::~Renderer() {
-  if (window.isOpen()) {
-    window.setActive(true);
+void Renderer::releaseGLResources() {
+  if (!window.isOpen())
+    return;
 
-    if (trailVBO)
-      glDeleteBuffers(1, &trailVBO);
+  window.setActive(true);
+  sphereMesh.reset();
+  shader.reset();
 
-    if (trailVAO)
-      glDeleteVertexArrays(1, &trailVAO);
+  if (trailVBO) {
+    glDeleteBuffers(1, &trailVBO);
+    trailVBO = 0;
   }
 
+  if (trailVAO) {
+    glDeleteVertexArrays(1, &trailVAO);
+    trailVAO = 0;
+  }
 }
+
+Renderer::~Renderer() { releaseGLResources(); }
 
 bool Renderer::isOpen() const { return window.isOpen(); }
 
@@ -355,6 +363,7 @@ void Renderer::drawUI(const Simulation &simulation) {
 void Renderer::processEvents(Simulation &simulation) {
   while (const auto event = window.pollEvent()) {
     if (event->is<sf::Event::Closed>()) {
+      releaseGLResources();
       window.close();
     } else if (const auto *key = event->getIf<sf::Event::KeyPressed>()) {
       using K = sf::Keyboard::Key;
