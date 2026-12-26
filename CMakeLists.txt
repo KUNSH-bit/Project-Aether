@@ -6,6 +6,14 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+add_library(glad STATIC
+    external/glad/src/gl.c
+)
+
+target_include_directories(glad PUBLIC
+    external/glad/include
+)
+
 add_executable(ProjectAether
 
     src/main.cpp
@@ -33,6 +41,7 @@ target_link_libraries(ProjectAether PRIVATE
     SFML::Graphics
     SFML::Window
     SFML::System
+    glad
 )
 
 add_custom_command(TARGET ProjectAether POST_BUILD
