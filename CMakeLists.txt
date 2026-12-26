@@ -30,6 +30,7 @@ add_executable(ProjectAether
     src/rendering/Camera3D.cpp
     src/rendering/Shader.cpp
     src/rendering/Mesh.cpp
+    src/rendering/SimulatorUI.cpp
 
 )
 
