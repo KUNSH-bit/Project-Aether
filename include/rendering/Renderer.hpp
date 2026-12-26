@@ -3,9 +3,12 @@
 #include <SFML/Graphics.hpp>
 
 #include <deque>
+#include <optional>
 #include <unordered_map>
 
+#include "rendering/Camera3D.hpp"
 #include "simulation/Simulation.hpp"
+
 
 class Renderer {
 private:
@@ -27,6 +30,11 @@ private:
   const CelBody *getSelectedBody(const Simulation &simulation) const;
   void updateCamera(const Simulation &simulation);
   void drawUI(const Simulation &simulation);
+  Camera3D camera;
+  std::optional<ProjectedPoint> project(const Vec3 &position) const;
+  float getVisualRadius(const CelBody &body, const ProjectedPoint &point) const;
+  bool rightDragging = false;
+  sf::Vector2i lastMousePosition;
 
 public:
   Renderer(unsigned int width = 1280, unsigned int height = 720);

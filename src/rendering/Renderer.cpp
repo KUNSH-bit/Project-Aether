@@ -2,19 +2,30 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <sstream>
 #include <string>
 
+
 Renderer::Renderer(unsigned int width, unsigned int height)
 
-    : window(sf::VideoMode({width, height}), "Project Aether", sf::Style::Titlebar | sf::Style::Close),
-      cameraPosition(0.0f, 0.0f), pixelsPerUnit(3.0f), selectedBodyId(-1),
-      followSelected(false), showTrails(true), fontLoaded(false) {
+    : window(sf::VideoMode({width, height}), "Project Aether",
+             sf::Style::Titlebar | sf::Style::Close),
+      selectedBodyId(-1), followSelected(false), showTrails(true),
+      fontLoaded(false) {
   window.setFramerateLimit(60);
   fontLoaded = font.openFromFile("assets/fonts/DejaVuSans.ttf");
+}
+std::optional<ProjectedPoint> Renderer::project(const Vec3 &position) const {
+  return camera.project(position, window.getSize());
+}
+float Renderer::getVisualRadius(const CelBody &body,
+                                const ProjectedPoint &point) const {
+  return std::max(4.0f, static_cast<float>(body.radius * point.pixelsPerUnit));
 }
 
 bool Renderer::isOpen() const { return window.isOpen(); }
@@ -42,7 +53,7 @@ void Renderer::updateTrails(const Simulation &simulation) {
     }
     const Vec3 difference = body.position - history.back();
     const double distanceSquared = difference.lengthSquared();
-    const double minimumDistance = 2.0 / pixelsPerUnit;
+    const double minimumDistance = 0.5;
     if (distanceSquared >= minimumDistance * minimumDistance) {
       history.push_back(body.position);
     }
@@ -53,83 +64,109 @@ void Renderer::updateTrails(const Simulation &simulation) {
 }
 
 void Renderer::drawTrails() {
-
-  if (!showTrails) {
+  if (!showTrails)
     return;
-  }
-  for (const auto &[bodyId, history] : trails) {
-    if (history.size() < 2) {
+  for (const auto &[id, history] : trails) {
+    if (history.size() < 2)
       continue;
+    bool hasPrevious = false;
+    sf::Vector2f previous{};
+    for (std::size_t i = 0; i < history.size(); ++i) {
+      const auto point = project(history[i]);
+      if (!point) {
+        hasPrevious = false;
+        continue;
+      }
+      if (hasPrevious) {
+        const auto alpha =
+            static_cast<std::uint8_t>(40 + 180 * i / history.size());
+        const sf::Color color(75, 160, 255, alpha);
+        const sf::Vertex segment[] = {sf::Vertex(previous, color),
+                                      sf::Vertex(point->screen, color)};
+        window.draw(segment, 2, sf::PrimitiveType::Lines);
+      }
+      previous = point->screen;
+      hasPrevious = true;
     }
-    sf::Color trailColor;
-    trailColor = sf::Color(75, 160, 255, 150);
-    sf::VertexArray line(sf::PrimitiveType::LineStrip);
-    for (const Vec3 &position : history) {
-      line.append(sf::Vertex(worldToScreen(position), trailColor));
-    }
-    window.draw(line);
   }
 }
 
 void Renderer::drawBody(const CelBody &body) {
-  const sf::Vector2f screenPosition = worldToScreen(body.position);
-  const float visualRadius =
-      std::max(4.0f, static_cast<float>(body.radius) * 1.8f);
-  sf::CircleShape shape(visualRadius, 48);
-  shape.setOrigin({visualRadius, visualRadius});
-  shape.setPosition(screenPosition);
-  const bool isStar = body.mass >= 100.0;
-  if (isStar) {
-    shape.setFillColor(sf::Color(255, 190, 70));
-    shape.setOutlineColor(sf::Color(255, 225, 140));
-  } else {
-    shape.setFillColor(sf::Color(75, 160, 255));
-    shape.setOutlineColor(sf::Color(150, 205, 255));
-  }
-  shape.setOutlineThickness(1.5f);
-  window.draw(shape);
+  const auto point = project(body.position);
+  if (!point)
+    return;
+
+  const float r = getVisualRadius(body, *point);
+  const bool star = body.mass >= 100.0;
+
+  sf::CircleShape glow(r * 1.6f, 48);
+  glow.setOrigin({r * 1.6f, r * 1.6f});
+  glow.setPosition(point->screen);
+  glow.setFillColor(star ? sf::Color(255, 170, 50, 45)
+                         : sf::Color(75, 160, 255, 40));
+  window.draw(glow);
+
+  sf::CircleShape sphere(r, 64);
+  sphere.setOrigin({r, r});
+  sphere.setPosition(point->screen);
+  sphere.setFillColor(star ? sf::Color(255, 190, 70) : sf::Color(75, 160, 255));
+  sphere.setOutlineColor(star ? sf::Color(255, 225, 140)
+                              : sf::Color(150, 205, 255));
+  sphere.setOutlineThickness(1.0f);
+  window.draw(sphere);
+
+  const float h = r * 0.28f;
+  sf::CircleShape highlight(h, 32);
+  highlight.setOrigin({h, h});
+  highlight.setPosition(
+      {point->screen.x - r * 0.3f, point->screen.y - r * 0.3f});
+  highlight.setFillColor(sf::Color(255, 255, 255, 75));
+  window.draw(highlight);
+
   if (body.id == selectedBodyId) {
-    sf::CircleShape selectionRing(visualRadius + 7.0f, 48);
-    selectionRing.setOrigin({visualRadius + 7.0f, visualRadius + 7.0f});
-    selectionRing.setPosition(screenPosition);
-    selectionRing.setFillColor(sf::Color::Transparent);
-    selectionRing.setOutlineColor(sf::Color::White);
-    selectionRing.setOutlineThickness(1.5f);
-    window.draw(selectionRing);
+    const float ringRadius = r + 7.0f;
+    sf::CircleShape ring(ringRadius, 64);
+    ring.setOrigin({ringRadius, ringRadius});
+    ring.setPosition(point->screen);
+    ring.setFillColor(sf::Color::Transparent);
+    ring.setOutlineColor(sf::Color::White);
+    ring.setOutlineThickness(1.5f);
+    window.draw(ring);
   }
+
   if (fontLoaded) {
     sf::Text label(font, body.name, 14);
-    label.setPosition(
-        {screenPosition.x + visualRadius + 7.0f, screenPosition.y - 10.0f});
+    label.setPosition({point->screen.x + r + 7.0f, point->screen.y - 10.0f});
     label.setFillColor(sf::Color(220, 225, 240));
     window.draw(label);
   }
 }
+
 void Renderer::selectBodyAt(sf::Vector2f mousePosition,
                             const Simulation &simulation) {
+  int bestId = -1;
+  double bestDepth = std::numeric_limits<double>::infinity();
 
-  const auto &bodies = simulation.getBodies();
-  float closestDistanceSquared = 20.0f * 20.0f;
-  int closestBodyId = -1;
-  for (const CelBody &body : bodies) {
-    const sf::Vector2f screenPosition = worldToScreen(body.position);
-    const float dx = mousePosition.x - screenPosition.x;
-    const float dy = mousePosition.y - screenPosition.y;
-    const float distanceSquared = dx * dx + dy * dy;
-    const float visualRadius =
-        std::max(4.0f, static_cast<float>(body.radius) * 1.8f);
-    const float selectionRadius = std::max(20.0f, visualRadius + 8.0f);
-    if (distanceSquared <= selectionRadius * selectionRadius &&
-        distanceSquared < closestDistanceSquared) {
-      closestDistanceSquared = distanceSquared;
-      closestBodyId = body.id;
+  for (const auto &body : simulation.getBodies()) {
+    const auto point = project(body.position);
+    if (!point)
+      continue;
+
+    const float dx = mousePosition.x - point->screen.x;
+    const float dy = mousePosition.y - point->screen.y;
+    const float radius = std::max(12.0f, getVisualRadius(body, *point) + 5.0f);
+
+    if (dx * dx + dy * dy <= radius * radius && point->depth < bestDepth) {
+      bestDepth = point->depth;
+      bestId = body.id;
     }
   }
-  selectedBodyId = closestBodyId;
-  if (selectedBodyId == -1) {
+
+  selectedBodyId = bestId;
+  if (bestId == -1)
     followSelected = false;
-  }
 }
+
 const CelBody *Renderer::getSelectedBody(const Simulation &simulation) const {
   const auto &bodies = simulation.getBodies();
   for (const CelBody &body : bodies) {
@@ -145,13 +182,13 @@ void Renderer::updateCamera(const Simulation &simulation) {
     return;
   }
   const CelBody *selected = getSelectedBody(simulation);
-  if (selected == nullptr) {
+  if (!selected) {
     followSelected = false;
     return;
   }
-  cameraPosition.x = static_cast<float>(selected->position.x);
-  cameraPosition.y = static_cast<float>(selected->position.y);
+  camera.setTarget(selected->position);
 }
+
 void Renderer::drawUI(const Simulation &simulation) {
   if (!fontLoaded) {
     return;
@@ -228,24 +265,23 @@ void Renderer::processEvents(Simulation &simulation) {
         simulation.setTimeScale(8.0);
         break;
       case K::W:
-        cameraPosition.y += 40.0f / pixelsPerUnit;
+        camera.pan(0.0, 12.0);
         followSelected = false;
         break;
       case K::S:
-        cameraPosition.y -= 40.0f / pixelsPerUnit;
+        camera.pan(0.0, -12.0);
         followSelected = false;
         break;
       case K::A:
-        cameraPosition.x -= 40.0f / pixelsPerUnit;
+        camera.pan(-12.0, 0.0);
         followSelected = false;
         break;
       case K::D:
-        cameraPosition.x += 40.0f / pixelsPerUnit;
+        camera.pan(12.0, 0.0);
         followSelected = false;
         break;
       case K::Home:
-        cameraPosition = {0.0f, 0.0f};
-        pixelsPerUnit = 3.0f;
+        camera.reset();
         followSelected = false;
         break;
       case K::F:
@@ -265,16 +301,35 @@ void Renderer::processEvents(Simulation &simulation) {
       }
     } else if (const auto *mouse =
                    event->getIf<sf::Event::MouseButtonPressed>()) {
+
       if (mouse->button == sf::Mouse::Button::Left) {
         selectBodyAt({static_cast<float>(mouse->position.x),
                       static_cast<float>(mouse->position.y)},
                      simulation);
       }
+      if (mouse->button == sf::Mouse::Button::Right) {
+        rightDragging = true;
+        lastMousePosition = mouse->position;
+      }
+    } else if (const auto *mouse =
+                   event->getIf<sf::Event::MouseButtonReleased>()) {
+
+      if (mouse->button == sf::Mouse::Button::Right)
+        rightDragging = false;
+    } else if (const auto *move = event->getIf<sf::Event::MouseMoved>()) {
+
+      if (rightDragging) {
+        const auto delta = move->position - lastMousePosition;
+        camera.orbit(-delta.x * 0.006, -delta.y * 0.006);
+        lastMousePosition = move->position;
+      }
     } else if (const auto *wheel =
                    event->getIf<sf::Event::MouseWheelScrolled>()) {
-      const float zoomFactor = wheel->delta > 0.0f ? 1.15f : 1.0f / 1.15f;
-      pixelsPerUnit *= zoomFactor;
-      pixelsPerUnit = std::clamp(pixelsPerUnit, 0.15f, 30.0f);
+
+      if (wheel->wheel == sf::Mouse::Wheel::Vertical)
+        camera.zoom(std::pow(1.15, -wheel->delta));
+    } else if (event->is<sf::Event::FocusLost>()) {
+      rightDragging = false;
     }
   }
 }
@@ -284,9 +339,16 @@ void Renderer::render(const Simulation &simulation) {
   updateCamera(simulation);
   updateTrails(simulation);
   drawTrails();
-  const auto &bodies = simulation.getBodies();
-  for (const CelBody &body : bodies) {
-    drawBody(body);
+  std::vector<std::pair<double, const CelBody *>> visible;
+  for (const auto &body : simulation.getBodies()) {
+    if (const auto point = project(body.position)) {
+      visible.emplace_back(point->depth, &body);
+    }
+  }
+  std::sort(visible.begin(), visible.end(),
+            [](const auto &a, const auto &b) { return a.first > b.first; });
+  for (const auto &entry : visible) {
+    drawBody(*entry.second);
   }
   drawUI(simulation);
   window.display();
