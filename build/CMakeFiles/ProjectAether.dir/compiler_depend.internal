@@ -12,6 +12,7 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Mesh.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Renderer.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Shader.hpp
+ C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/SimulatorUI.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/simulation/SceneFactory.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/simulation/Simulation.hpp
  C:/msys64/ucrt64/include/SFML/Config.hpp
@@ -1269,6 +1270,8 @@ CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Mesh.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Renderer.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/Shader.hpp
+ C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/rendering/SimulatorUI.hpp
+ C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/simulation/SceneFactory.hpp
  C:/Users/Kunsh Agarwal/Downloads/c++ coding projects/ProjectAether/include/simulation/Simulation.hpp
  C:/msys64/ucrt64/include/SFML/Config.hpp
  C:/msys64/ucrt64/include/SFML/Graphics.hpp
