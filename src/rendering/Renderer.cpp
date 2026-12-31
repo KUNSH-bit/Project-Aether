@@ -14,8 +14,64 @@
 #include <imgui-SFML.h>
 #include <imgui.h>
 
-
 namespace {
+
+float smoothstepFloat(float edge0, float edge1, float x) {
+  const float t =
+      std::clamp((x - edge0) / std::max(edge1 - edge0, 1e-6f), 0.0f, 1.0f);
+  return t * t * (3.0f - 2.0f * t);
+}
+
+Mat4 buildTidalScaleMatrix(const Vec3 &primaryPos, const Vec3 &secondaryPos,
+                           double baseRadius, double progress) {
+  const Vec3 axis = primaryPos - secondaryPos;
+  const double dist = axis.length();
+  const Vec3 dir = (dist > 1e-6) ? (axis / dist) : Vec3{1.0, 0.0, 0.0};
+
+  // Stretch along the tidal axis mid-infall, then compress as it sinks into the
+  // core.
+  const double tidalEnvelope =
+      std::sin(std::clamp(progress, 0.0, 1.0) * 3.14159265);
+  const double stretch = 1.0 + 0.85 * tidalEnvelope;
+  const double squash = 1.0 / std::sqrt(stretch);
+  const double shrink = std::max(0.15, 1.0 - 0.75 * progress * progress);
+
+  const double r = std::max(baseRadius * shrink, 0.25);
+  const Vec3 scaleVec{r * squash, r * squash, r * stretch};
+
+  // Align local +Z with the tidal infall direction using a safe reference axis.
+  const Vec3 upRef =
+      (std::abs(dir.z) < 0.9) ? Vec3{0.0, 0.0, 1.0} : Vec3{1.0, 0.0, 0.0};
+  const Vec3 right = upRef.cross(dir).normalized();
+  const Vec3 up = dir.cross(right).normalized();
+
+  // Build column-major basis; replace with Mat4 setters/constructor if
+  // available.
+  float m[16] = {
+      static_cast<float>(right.x * scaleVec.x),
+      static_cast<float>(right.y * scaleVec.x),
+      static_cast<float>(right.z * scaleVec.x),
+      0.0f,
+      static_cast<float>(up.x * scaleVec.y),
+      static_cast<float>(up.y * scaleVec.y),
+      static_cast<float>(up.z * scaleVec.y),
+      0.0f,
+      static_cast<float>(dir.x * scaleVec.z),
+      static_cast<float>(dir.y * scaleVec.z),
+      static_cast<float>(dir.z * scaleVec.z),
+      0.0f,
+      0.0f,
+      0.0f,
+      0.0f,
+      1.0f,
+  };
+
+  Mat4 basis = Mat4::identity();
+  std::copy(std::begin(m), std::end(m), const_cast<float *>(basis.valuePtr()));
+
+  return Mat4::translation(secondaryPos) * basis;
+}
+
 sf::ContextSettings createOpenGLSettings() {
   sf::ContextSettings settings;
 
@@ -37,10 +93,10 @@ GLADapiproc loadOpenGLFunction(const char *name) {
 
 constexpr std::size_t MaxActiveFlashes = 32;
 constexpr float MaxFlashRingRadiusPx = 220.0f;
+
 } // namespace
 
 Renderer::Renderer(unsigned int width, unsigned int height)
-
     : window(sf::VideoMode({width, height}), "Project Aether",
              sf::Style::Titlebar | sf::Style::Close, sf::State::Windowed,
              createOpenGLSettings()),
@@ -55,16 +111,12 @@ Renderer::Renderer(unsigned int width, unsigned int height)
   }
 
   std::cout << "\n========== OpenGL Information ==========\n";
-
   std::cout << "OpenGL Version: "
             << reinterpret_cast<const char *>(glGetString(GL_VERSION)) << '\n';
-
   std::cout << "GPU Vendor: "
             << reinterpret_cast<const char *>(glGetString(GL_VENDOR)) << '\n';
-
   std::cout << "GPU Renderer: "
             << reinterpret_cast<const char *>(glGetString(GL_RENDERER)) << '\n';
-
   std::cout << "========================================\n\n";
 
   window.setFramerateLimit(60);
@@ -150,7 +202,6 @@ Mat4 Renderer::getViewMatrix() const {
 
 Mat4 Renderer::getProjectionMatrix() const {
   const sf::Vector2u size = window.getSize();
-
   const float aspect = static_cast<float>(size.x) / static_cast<float>(size.y);
 
   return Mat4::perspective(static_cast<float>(camera.getFov()), aspect, 0.1f,
@@ -168,7 +219,6 @@ void Renderer::updateTrails(const Simulation &simulation) {
       continue;
     }
     const Vec3 difference = body.position - history.back();
-
     const double minimumDistance = 0.5;
 
     if (difference.lengthSquared() >= minimumDistance * minimumDistance) {
@@ -216,6 +266,96 @@ void Renderer::drawGLBodies(const Simulation &simulation) {
   }
 }
 
+void Renderer::drawGLMergeTransitions(const Simulation &simulation) {
+  if (!shader || !sphereMesh)
+    return;
+
+  const auto &transitions = simulation.getMergeTransitions();
+  if (transitions.empty())
+    return;
+
+  const auto &bodies = simulation.getBodies();
+  shader->use();
+
+  const Mat4 view = getViewMatrix();
+  const Mat4 projection = getProjectionMatrix();
+  shader->setInt("uUseLighting", 1);
+
+  glDepthMask(GL_FALSE);
+
+  for (const auto &tr : transitions) {
+    auto primaryIt = std::find_if(
+        bodies.begin(), bodies.end(),
+        [id = tr.primaryBodyId](const CelBody &b) { return b.id == id; });
+    if (primaryIt == bodies.end())
+      continue;
+
+    const float rawProgress =
+        (tr.duration > 0.0)
+            ? static_cast<float>(std::clamp(tr.elapsed / tr.duration, 0.0, 1.0))
+            : 1.0f;
+    const float blend = smoothstepFloat(0.0f, 1.0f, rawProgress);
+
+    const Vec3 ballisticPos =
+        tr.secondaryStartPos + tr.secondaryVelocity * tr.elapsed;
+    const Vec3 infallingPos =
+        ballisticPos + (primaryIt->position - ballisticPos) * blend;
+
+    const Mat4 model = buildTidalScaleMatrix(primaryIt->position, infallingPos,
+                                             tr.secondaryRadius, rawProgress);
+    const Mat4 mvp = projection * view * model;
+
+    shader->setMat4("uModel", model.valuePtr());
+    shader->setMat4("uMVP", mvp.valuePtr());
+
+    const float alpha = std::clamp(1.0f - rawProgress * 0.85f, 0.15f, 1.0f);
+    shader->setVec4("uColor", 1.0f, 0.45f + 0.35f * rawProgress, 0.20f, alpha);
+
+    sphereMesh->draw();
+  }
+
+  glDepthMask(GL_TRUE);
+}
+
+void Renderer::drawMergeOverlay(const Simulation &simulation) {
+  const auto &transitions = simulation.getMergeTransitions();
+  if (transitions.empty())
+    return;
+
+  const auto &bodies = simulation.getBodies();
+
+  for (const auto &tr : transitions) {
+    auto primaryIt = std::find_if(
+        bodies.begin(), bodies.end(),
+        [id = tr.primaryBodyId](const CelBody &b) { return b.id == id; });
+    if (primaryIt == bodies.end())
+      continue;
+
+    const float progress =
+        (tr.duration > 0.0)
+            ? static_cast<float>(std::clamp(tr.elapsed / tr.duration, 0.0, 1.0))
+            : 1.0f;
+    const Vec3 ballisticPos =
+        tr.secondaryStartPos + tr.secondaryVelocity * tr.elapsed;
+    const Vec3 infallingPos =
+        ballisticPos + (primaryIt->position - ballisticPos) * progress;
+
+    const auto pPrimary = project(primaryIt->position);
+    const auto pSecondary = project(infallingPos);
+    if (!pPrimary || !pSecondary)
+      continue;
+
+    const std::uint8_t alpha = static_cast<std::uint8_t>(
+        std::clamp((1.0f - progress) * 190.0f, 0.0f, 255.0f));
+
+    const sf::Vertex line[2]{
+        sf::Vertex{pPrimary->screen, sf::Color(255, 195, 110, alpha)},
+        sf::Vertex{pSecondary->screen, sf::Color(255, 110, 70, alpha)},
+    };
+    window.draw(line, 2, sf::PrimitiveType::Lines);
+  }
+}
+
 void Renderer::drawGLTrails() {
   if (!showTrails || trails.empty())
     return;
@@ -249,7 +389,6 @@ void Renderer::drawGLTrails() {
                  positions.data(), GL_DYNAMIC_DRAW);
 
     const float alpha = 0.75f;
-
     shader->setVec4("uColor", 0.29f, 0.63f, 1.0f, alpha);
 
     glDrawArrays(GL_LINE_STRIP, 0, static_cast<GLsizei>(history.size()));
@@ -283,12 +422,9 @@ void Renderer::drawBodyOverlay(const CelBody &body) {
 
   if (fontLoaded) {
     sf::Text label(font, body.name, 14);
-
     label.setPosition(
         {point->screen.x + radius + 7.0f, point->screen.y - 10.0f});
-
     label.setFillColor(sf::Color(220, 225, 240));
-
     window.draw(label);
   }
 }
@@ -296,7 +432,6 @@ void Renderer::drawBodyOverlay(const CelBody &body) {
 void Renderer::selectBodyAt(sf::Vector2f mousePosition,
                             const Simulation &simulation) {
   int bestId = -1;
-
   double bestDepth = std::numeric_limits<double>::infinity();
 
   for (const CelBody &body : simulation.getBodies()) {
@@ -361,9 +496,7 @@ void Renderer::drawUI(const Simulation &simulation) {
     information << "Name: " << selected->name << "\n";
     information << "Mass: " << selected->mass << "\n";
     information << "Radius: " << selected->radius << "\n";
-
     information << "Position: (" << p.x << ", " << p.y << ", " << p.z << ")\n";
-
     information << "Velocity: (" << v.x << ", " << v.y << ", " << v.z << ")\n";
   } else {
     information << "\nSelected Body: None\n";
@@ -531,6 +664,7 @@ void Renderer::render(Simulation &simulation, sf::Time frameTime) {
   glClear(GL_DEPTH_BUFFER_BIT);
 
   drawGLBodies(simulation);
+  drawGLMergeTransitions(simulation);
   drawGLTrails();
 
   window.resetGLStates();

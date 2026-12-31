@@ -23,9 +23,19 @@ struct CollisionOutcomeConfig {
   double bounceSpeedRatio = 0.85;     // v_rel / v_char threshold for Bounce
   double fragmentSpeedRatio = 2.50;   // v_rel / v_char threshold for Fragment
   double bounceImpactParamMin = 0.35; // glancing b_n floor for Bounce
+  double starMassThreshold = 100.0;   // matches star classification in Renderer
+  double starCaptureMassRatio = 0.05; // below this ratio, no rigid bounce
+  double starFragmentSpeedMultiplier = 1.35;
   double minCombinedMassForFrag = 1e-6;
+  double fragmentRemnantShareMin = 0.45;
+  double fragmentMassDecay = 1.65;      // power-law decay across debris chunks
+  double fragmentTangentialBias = 0.65; // shear/orbital spread vs radial ejecta
+  double fragmentSpeedScale = 0.35;     // fraction of relative impact speed
+  double fragmentClearanceScale = 1.35;
   int fragmentCount = 4; // >= 2
 };
+
+bool isStarBody(const CelBody &body, double starMassThreshold = 100.0);
 
 bool bodiesTouch(const CelBody &a, const CelBody &b);
 

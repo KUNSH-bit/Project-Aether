@@ -66,6 +66,11 @@ private:
   bool imguiInitialized = false;
   unsigned long long lastSceneRevision = 0;
   void drawImGuiUI(const Simulation &simulation);
+  void updateTrails(const Simulation &simulation);
+  void drawGLBodies(const Simulation &simulation);
+  void drawGLMergeTransitions(const Simulation &simulation);
+  void drawMergeOverlay(const Simulation &simulation);
+  void drawImpactFlashes();
 
 public:
   Renderer(unsigned int width = 1280, unsigned int height = 720);

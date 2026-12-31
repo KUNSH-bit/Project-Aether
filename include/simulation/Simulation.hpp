@@ -25,6 +25,7 @@ private:
   std::vector<CelBody> bodies;
   std::vector<CelBody> initialBodies;
   std::vector<CollisionEvent> collisionEvents;
+  std::vector<MergeTransition> mergeTransitions;
 
   std::size_t droppedCollisionIterations = 0;
 
@@ -43,6 +44,10 @@ private:
   static constexpr std::size_t MaxSubstepsPerFrame = 1024;
 
   void simulateOneStep();
+  void startMergeTransition(std::size_t keepIdx, std::size_t dropIdx,
+                            double eventTime,
+                            const Physics::ImpactData &impact);
+  void updateMergeTransitions(double dt);
 
 public:
   explicit Simulation(double timeStep = 0.01);
@@ -55,10 +60,16 @@ public:
     return droppedCollisionIterations;
   }
 
+  const std::vector<MergeTransition> &getMergeTransitions() const {
+    return mergeTransitions;
+  }
+
   CollisionSettings &getCollisionSettings() { return collisionSettings; }
+  
   const CollisionSettings &getCollisionSettings() const {
     return collisionSettings;
   }
+  
   void setCollisionSettings(const CollisionSettings &settings);
 
   void pause();
@@ -88,4 +99,24 @@ public:
 
   SimulationSnapshot createSnapshot() const;
   void restoreSnapshot(const SimulationSnapshot &snapshot);
+};
+
+struct MergeTransition {
+  int primaryBodyId = -1;
+  double elapsed = 0.0;
+  double duration = 1.2;
+
+  double startMass = 0.0;
+  double targetMass = 0.0;
+
+  double startRadius = 0.0;
+  double targetRadius = 0.0;
+
+  Vec3 startVelocity{0.0, 0.0, 0.0};
+  Vec3 targetVelocity{0.0, 0.0, 0.0};
+
+  Vec3 secondaryStartPos{0.0, 0.0, 0.0};
+  Vec3 secondaryVelocity{0.0, 0.0, 0.0};
+  double secondaryMass = 0.0;
+  double secondaryRadius = 0.0;
 };

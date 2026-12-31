@@ -12,6 +12,11 @@
 
 namespace {
 
+double smoothstep01(double t) {
+  const double x = std::clamp(t, 0.0, 1.0);
+  return x * x * (3.0 - 2.0 * x);
+}
+
 Physics::CollisionOutcomeConfig
 makeOutcomeConfig(const CollisionSettings &settings) {
   Physics::CollisionOutcomeConfig cfg{};
@@ -47,6 +52,85 @@ selectOutcome(const CelBody &a, const CelBody &b,
 
 } // namespace
 
+void Simulation::startMergeTransition(std::size_t keepIdx, std::size_t dropIdx,
+                                      double eventTime,
+                                      const Physics::ImpactData &impact) {
+  if (keepIdx >= bodies.size() || dropIdx >= bodies.size() ||
+      keepIdx == dropIdx) {
+    return;
+  }
+
+  const CelBody primary = bodies[keepIdx];
+  const CelBody secondary = bodies[dropIdx];
+  const CelBody merged = Physics::mergeBodies(primary, secondary);
+
+  collisionEvents.push_back(CollisionEvent{primary.name, secondary.name,
+                                           merged.position, eventTime,
+                                           merged.mass, impact});
+
+  const double relSpeed = (secondary.velocity - primary.velocity).length();
+  const double duration = std::clamp(1.25 - 0.04 * relSpeed, 0.55, 2.20);
+
+  MergeTransition transition{};
+  transition.primaryBodyId = primary.id;
+  transition.elapsed = 0.0;
+  transition.duration = duration;
+  transition.startMass = primary.mass;
+  transition.targetMass = merged.mass;
+  transition.startRadius = primary.radius;
+  transition.targetRadius = merged.radius;
+  transition.startVelocity = primary.velocity;
+  transition.targetVelocity = merged.velocity;
+  transition.secondaryStartPos = secondary.position;
+  transition.secondaryVelocity = secondary.velocity;
+  transition.secondaryMass = secondary.mass;
+  transition.secondaryRadius = secondary.radius;
+
+  // Keep primary as the active carrier; remove secondary so it cannot
+  // re-collide.
+  bodies[keepIdx] = primary;
+  bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(dropIdx));
+  mergeTransitions.push_back(transition);
+}
+
+void Simulation::updateMergeTransitions(double dt) {
+  if (dt <= 0.0 || mergeTransitions.empty()) {
+    return;
+  }
+
+  for (auto it = mergeTransitions.begin(); it != mergeTransitions.end();) {
+    it->elapsed += dt;
+    const double alpha = smoothstep01(it->elapsed / it->duration);
+
+    auto bodyIt = std::find_if(
+        bodies.begin(), bodies.end(),
+        [id = it->primaryBodyId](const CelBody &b) { return b.id == id; });
+
+    if (bodyIt == bodies.end()) {
+      it = mergeTransitions.erase(it);
+      continue;
+    }
+
+    bodyIt->mass = it->startMass + (it->targetMass - it->startMass) * alpha;
+    bodyIt->radius =
+        it->startRadius + (it->targetRadius - it->startRadius) * alpha;
+
+    // Blend momentum smoothly toward the conserved post-merger velocity.
+    const Vec3 blendedVel =
+        it->startVelocity + (it->targetVelocity - it->startVelocity) * alpha;
+    bodyIt->velocity = blendedVel;
+
+    if (it->elapsed >= it->duration) {
+      bodyIt->mass = it->targetMass;
+      bodyIt->radius = it->targetRadius;
+      bodyIt->velocity = it->targetVelocity;
+      it = mergeTransitions.erase(it);
+    } else {
+      ++it;
+    }
+  }
+}
+
 Simulation::Simulation(double timeStep) { setTimeStep(timeStep); }
 
 void Simulation::addBody(const CelBody &body) { bodies.push_back(body); }
@@ -68,6 +152,7 @@ void Simulation::setCollisionSettings(const CollisionSettings &settings) {
 void Simulation::simulateOneStep() {
   if (!collisionSettings.enabled) {
     Physics::velocityVerletStep(bodies, timeStep);
+    updateMergeTransitions(timeStep);
     elapsedTime += timeStep;
     return;
   }
@@ -189,19 +274,11 @@ void Simulation::simulateOneStep() {
           }
           anyChange = true;
         } else {
-          collisionEvents.push_back(
-              CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
-                             eventTime, tentativeMerged.mass, impact});
-          bodies[keepIdx] = tentativeMerged;
-          bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(dropIdx));
+          startMergeTransition(keepIdx, dropIdx, eventTime, impact);
           anyChange = true;
         }
       } else {
-        collisionEvents.push_back(
-            CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
-                           eventTime, tentativeMerged.mass, impact});
-        bodies[keepIdx] = tentativeMerged;
-        bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(dropIdx));
+        startMergeTransition(keepIdx, dropIdx, eventTime, impact);
         anyChange = true;
       }
     } else if (resolveCollisions()) {
@@ -220,6 +297,8 @@ void Simulation::simulateOneStep() {
     ++droppedCollisionIterations;
     remainingDt = 0.0;
   }
+
+  updateMergeTransitions(timeStep);
 
   if (anyChange) {
     ++sceneRevision;
@@ -268,6 +347,7 @@ void Simulation::saveInitialState() { initialBodies = bodies; }
 void Simulation::reset() {
   bodies = initialBodies;
   collisionEvents.clear();
+  mergeTransitions.clear();
   // impactFlashes.clear();
 
   elapsedTime = 0.0;
@@ -300,22 +380,18 @@ std::size_t Simulation::update(double frameDelta) {
     return 0;
   }
 
-  // Convert real frame time into simulation time.
   const double scaledDelta = frameDelta * timeScale;
 
   if (!std::isfinite(scaledDelta)) {
     throw std::overflow_error("Scaled frame delta is too large");
   }
 
-  // Limit how much time one frame can contribute.
   const double acceptedDelta = std::min(scaledDelta, MaxFrameDelta);
 
   droppedTime += scaledDelta - acceptedDelta;
-
   accumulator += acceptedDelta;
 
   std::size_t stepsExecuted = 0;
-
   constexpr double epsilon = 1e-12;
 
   while (accumulator + epsilon >= timeStep &&
@@ -331,7 +407,6 @@ std::size_t Simulation::update(double frameDelta) {
     ++stepsExecuted;
   }
 
-  // Prevent a spiral of death if the simulation cannot catch up.
   if (stepsExecuted == MaxSubstepsPerFrame &&
       accumulator + epsilon >= timeStep) {
     double remainder = std::fmod(accumulator, timeStep);
@@ -342,8 +417,6 @@ std::size_t Simulation::update(double frameDelta) {
 
   return stepsExecuted;
 }
-
-// Pause controls.
 
 void Simulation::pause() {
   paused = true;
@@ -362,8 +435,6 @@ void Simulation::togglePause() {
 
 bool Simulation::isPaused() const { return paused; }
 
-// Getters.
-
 double Simulation::getElapsedTime() const { return elapsedTime; }
 
 double Simulation::getTimeStep() const { return timeStep; }
@@ -379,8 +450,6 @@ double Simulation::getInterpolationAlpha() const {
 double Simulation::getTimeScale() const { return timeScale; }
 
 const std::vector<CelBody> &Simulation::getBodies() const { return bodies; }
-
-// Runtime settings.
 
 void Simulation::setTimeStep(double dt) {
   if (!std::isfinite(dt) || dt <= 0.0) {
@@ -399,8 +468,6 @@ void Simulation::setTimeScale(double scale) {
   timeScale = scale;
 }
 
-// Snapshot functionality.
-
 SimulationSnapshot Simulation::createSnapshot() const {
   return {bodies,      elapsedTime, timeStep, accumulator,
           droppedTime, timeScale,   paused,   collisionSettings};
@@ -417,6 +484,7 @@ void Simulation::restoreSnapshot(const SimulationSnapshot &snapshot) {
   }
 
   bodies = snapshot.bodies;
+  mergeTransitions.clear();
 
   elapsedTime = snapshot.elapsedTime;
   timeStep = snapshot.timeStep;
@@ -517,12 +585,7 @@ bool Simulation::resolveCollisions() {
         }
       }
 
-      collisionEvents.push_back(
-          CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
-                         elapsedTime, tentativeMerged.mass, impact});
-
-      bodies[i] = tentativeMerged;
-      bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(j));
+      startMergeTransition(i, j, elapsedTime, impact);
       changed = true;
       restarted = true;
       break;
