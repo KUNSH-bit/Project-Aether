@@ -346,23 +346,26 @@ CMakeFiles/ProjectAether.dir/src/rendering/Renderer.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.2.0/iostream \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Camera3D.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/ImpactFlash.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/Collision.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/ImpactData.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Mesh.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Shader.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/SimulatorUI.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/SceneFactory.hpp \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/Simulation.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CollisionEvent.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/CollisionSettings.hpp \
  C:/msys64/ucrt64/include/c++/16.2.0/algorithm \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_algo.h \
  C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imgui-SFML.h \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imgui-SFML_export.h \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/imgui/imgui.h \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imconfig-SFML.h \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imgui-SFML_export.h \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/imgui/imconfig.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/float.h \
  C:/msys64/ucrt64/include/float.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stdarg.h \
  C:/msys64/ucrt64/include/stdarg.h \
- C:/msys64/ucrt64/include/_mingw_stdarg.h \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imgui-SFML.h
+ C:/msys64/ucrt64/include/_mingw_stdarg.h

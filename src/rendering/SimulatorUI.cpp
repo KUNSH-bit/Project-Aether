@@ -1,4 +1,5 @@
 #include "rendering/SimulatorUI.hpp"
+#include "simulation/CollisionSettings.hpp"
 #include "simulation/SceneFactory.hpp"
 
 #include <imgui.h>
@@ -7,6 +8,11 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <vector>
+
+namespace {
+bool showCollisionsPanel = true;
+} // namespace
 
 void SimulatorUI::setSelectedId(int id) { selectedId = id; }
 
@@ -292,11 +298,93 @@ void SimulatorUI::drawInspector(Simulation &simulation) {
   ImGui::End();
 }
 
+static void drawCollisionsPanel(Simulation &simulation) {
+  if (!showCollisionsPanel)
+    return;
+
+  ImGui::SetNextWindowSize(ImVec2(360, 310), ImGuiCond_FirstUseEver);
+
+  if (ImGui::Begin("Collisions", &showCollisionsPanel)) {
+    CollisionSettings settings = simulation.getCollisionSettings();
+    bool changed = false;
+
+    if (ImGui::Checkbox("Collision Detection", &settings.enabled)) {
+      changed = true;
+    }
+
+    ImGui::BeginDisabled(!settings.enabled);
+
+    const char *modeLabels[] = {
+        "Automatic",
+        "Always Merge",
+        "Always Bounce",
+        "Always Fragment",
+    };
+    int modeIndex = static_cast<int>(settings.responseMode);
+    if (ImGui::Combo("Response Mode", &modeIndex, modeLabels,
+                     IM_ARRAYSIZE(modeLabels))) {
+      settings.responseMode = static_cast<CollisionResponseMode>(modeIndex);
+      changed = true;
+    }
+
+    float restitution = static_cast<float>(settings.restitution);
+    if (ImGui::SliderFloat("Restitution", &restitution, 0.0f, 1.0f, "%.2f")) {
+      settings.restitution = static_cast<double>(restitution);
+      changed = true;
+    }
+
+    float fragThreshold = static_cast<float>(settings.fragmentationThreshold);
+    if (ImGui::SliderFloat("Fragmentation Threshold", &fragThreshold, 0.5f,
+                           10.0f, "%.2f")) {
+      settings.fragmentationThreshold = static_cast<double>(fragThreshold);
+      changed = true;
+    }
+
+    int maxIterations = settings.maxCollisionIterations;
+    if (ImGui::SliderInt("Max Iterations", &maxIterations, 1, 64)) {
+      settings.maxCollisionIterations = maxIterations;
+      changed = true;
+    }
+
+    ImGui::EndDisabled();
+
+    if (changed) {
+      simulation.setCollisionSettings(settings);
+    }
+
+    ImGui::Separator();
+    ImGui::Text("Dropped Iterations: %zu",
+                simulation.getDroppedCollisionIterations());
+
+    const auto &events = simulation.getCollisionEvents();
+    ImGui::Text("Events Recorded: %zu", events.size());
+
+    if (ImGui::Button("Clear Events")) {
+      simulation.clearCollisionEvents();
+    }
+
+    if (!events.empty()) {
+      const auto &last = events.back();
+      ImGui::Separator();
+      ImGui::Text("Last: %s + %s (t=%.2f)", last.bodyAName.c_str(),
+                  last.bodyBName.c_str(), last.time);
+      ImGui::Text("Impact Param b_n: %.3f", last.impact.impactParameter);
+      ImGui::Text("dKE: %.3f", last.impact.kineticEnergyDelta);
+      const Vec3 dP =
+          last.impact.totalMomentumAfter - last.impact.totalMomentumBefore;
+      ImGui::Text("|dP|: %.3f", dP.length());
+    }
+  }
+
+  ImGui::End();
+}
+
 void SimulatorUI::draw(Simulation &simulation) {
   drawControls(simulation);
   drawBodyList(simulation);
   drawInspector(simulation);
   drawCreateWindow(simulation);
+  drawCollisionsPanel(simulation);
   if (ImGui::BeginMainMenuBar()) {
     if (ImGui::BeginMenu("Scene")) {
       if (ImGui::MenuItem("Starter System")) {
@@ -313,6 +401,7 @@ void SimulatorUI::draw(Simulation &simulation) {
     if (ImGui::BeginMenu("Panels")) {
       ImGui::MenuItem("Controls", nullptr, &showControls);
       ImGui::MenuItem("Inspector", nullptr, &showInspector);
+      ImGui::MenuItem("Collisions", nullptr, &showCollisionsPanel);
 
       ImGui::EndMenu();
     }

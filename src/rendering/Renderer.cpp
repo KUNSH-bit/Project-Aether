@@ -11,8 +11,9 @@
 #include <vector>
 
 #include <SFML/Window/Context.hpp>
-#include <imgui.h>
 #include <imgui-SFML.h>
+#include <imgui.h>
+
 
 namespace {
 sf::ContextSettings createOpenGLSettings() {
@@ -33,6 +34,9 @@ sf::ContextSettings createOpenGLSettings() {
 GLADapiproc loadOpenGLFunction(const char *name) {
   return reinterpret_cast<GLADapiproc>(sf::Context::getFunction(name));
 }
+
+constexpr std::size_t MaxActiveFlashes = 32;
+constexpr float MaxFlashRingRadiusPx = 220.0f;
 } // namespace
 
 Renderer::Renderer(unsigned int width, unsigned int height)
@@ -71,7 +75,9 @@ Renderer::Renderer(unsigned int width, unsigned int height)
     std::cerr << "Warning: Failed to load UI font.\n";
   }
 
-  ImGui::SFML::Init(window);
+  if (!ImGui::SFML::Init(window)) {
+    throw std::runtime_error("Failed to initialize ImGui-SFML.");
+  }
   imguiInitialized = true;
   ImGui::StyleColorsDark();
   ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
@@ -102,7 +108,7 @@ void Renderer::releaseGLResources() {
   if (!window.isOpen())
     return;
 
-  if(!window.setActive(true)) {
+  if (!window.setActive(true)) {
     return;
   }
   sphereMesh.reset();
@@ -311,8 +317,6 @@ void Renderer::selectBodyAt(sf::Vector2f mousePosition,
   selectedBodyId = bestId;
   if (bestId == -1)
     followSelected = false;
-    simulatorUI.setSelectedId(-1);
-
   simulatorUI.setSelectedId(selectedBodyId);
 }
 
@@ -394,8 +398,9 @@ void Renderer::processEvents(Simulation &simulation) {
         break;
       case K::Equal:
       case K::Add:
-        simulation.setTimeScale(
-            currentScale == 0.0 ? 0.125 : std::min(currentScale * 2.0, 10000.0));
+        simulation.setTimeScale(currentScale == 0.0
+                                    ? 0.125
+                                    : std::min(currentScale * 2.0, 10000.0));
         break;
       case K::Hyphen:
       case K::Subtract:
@@ -501,7 +506,7 @@ void Renderer::drawImGuiUI(const Simulation &simulation) {
   ImGui::End();
 }
 
-void Renderer::render(Simulation& simulation, sf::Time frameTime) {
+void Renderer::render(Simulation &simulation, sf::Time frameTime) {
   if (lastSceneRevision != simulation.getSceneRevision()) {
     trails.clear();
     lastSceneRevision = simulation.getSceneRevision();
@@ -530,7 +535,7 @@ void Renderer::render(Simulation& simulation, sf::Time frameTime) {
 
   window.resetGLStates();
   drawImpactFlashes();
-  
+
   for (const CelBody &body : simulation.getBodies()) {
     drawBodyOverlay(body);
   }
@@ -544,14 +549,31 @@ void Renderer::render(Simulation& simulation, sf::Time frameTime) {
 }
 
 void Renderer::addImpactFlash(const CollisionEvent &event) {
-  ImpactFlash flash;
+  const double momentumDeltaLen =
+      (event.impact.totalMomentumBefore - event.impact.totalMomentumAfter)
+          .length();
+  const double relSpeedProxy =
+      (event.mergedMass > 0.0) ? (momentumDeltaLen / event.mergedMass) : 0.0;
+  const double energy = std::max(std::abs(event.impact.kineticEnergyDelta),
+                                 event.impact.kineticEnergyBefore * 0.1);
 
-  flash.position = event.position;
+  const double speedNorm = 1.0 - std::exp(-0.15 * std::max(0.0, relSpeedProxy));
+  const double energyScale = std::sqrt(std::max(0.0, energy));
+  const double energyNorm = energyScale / (1.0 + energyScale);
+
+  ImpactFlash flash{};
+  flash.worldPosition = event.position;
+  flash.outcome = Physics::CollisionOutcome::Merge;
   flash.age = 0.0;
-  flash.duration = 0.6;
-
+  flash.duration = std::clamp(0.55 + 0.25 * energyNorm, 0.25, 1.60);
+  flash.intensity = std::clamp(0.25 + 0.75 * speedNorm, 0.25, 1.0);
   flash.initialRadius = 2.0;
+  flash.expansionSpeed = std::max(0.5, 3.0 * (0.4 + energyNorm));
+  flash.maxRadius = std::clamp(2.0 + 10.0 * energyNorm, 2.0, 12.0);
 
+  while (impactFlashes.size() >= MaxActiveFlashes) {
+    impactFlashes.erase(impactFlashes.begin());
+  }
   impactFlashes.push_back(flash);
 }
 
@@ -572,39 +594,51 @@ void Renderer::drawImpactFlashes() {
     if (flash.duration <= 0.0)
       continue;
 
-    const auto point = project(flash.position);
-
+    const auto point = project(flash.worldPosition);
     if (!point)
       continue;
 
     const double progress = std::clamp(flash.age / flash.duration, 0.0, 1.0);
+    const float opacity = static_cast<float>(
+        (1.0 - progress) * (1.0 - progress) * flash.intensity);
 
-    const float opacity = static_cast<float>(1.0 - progress);
+    const double currentWorldRadius =
+        std::min(flash.maxRadius,
+                 flash.initialRadius + flash.age * flash.expansionSpeed);
+    const float ringRadius = std::clamp(
+        static_cast<float>(currentWorldRadius * point->pixelsPerUnit), 12.0f,
+        MaxFlashRingRadiusPx);
 
-    const float baseRadius = std::max(
-        12.0f, static_cast<float>(flash.initialRadius * point->pixelsPerUnit));
+    sf::Color outlineColor(255, 170, 65,
+                           static_cast<std::uint8_t>(220.0f * opacity));
+    sf::Color coreColor(255, 225, 160,
+                        static_cast<std::uint8_t>(180.0f * opacity));
 
-    const float ringRadius =
-        baseRadius * (1.0f + 3.0f * static_cast<float>(progress));
+    if (flash.outcome == Physics::CollisionOutcome::Bounce) {
+      outlineColor =
+          sf::Color(120, 225, 255, static_cast<std::uint8_t>(220.0f * opacity));
+      coreColor =
+          sf::Color(205, 245, 255, static_cast<std::uint8_t>(180.0f * opacity));
+    } else if (flash.outcome == Physics::CollisionOutcome::Fragment) {
+      outlineColor =
+          sf::Color(255, 110, 180, static_cast<std::uint8_t>(220.0f * opacity));
+      coreColor =
+          sf::Color(255, 200, 225, static_cast<std::uint8_t>(180.0f * opacity));
+    }
 
     sf::CircleShape ring(ringRadius, 64);
     ring.setOrigin({ringRadius, ringRadius});
     ring.setPosition(point->screen);
     ring.setFillColor(sf::Color::Transparent);
     ring.setOutlineThickness(2.5f * opacity);
-    ring.setOutlineColor(
-        sf::Color(255, 170, 65, static_cast<std::uint8_t>(220.0f * opacity)));
-
+    ring.setOutlineColor(outlineColor);
     window.draw(ring);
 
-    const float coreRadius = std::max(1.0f, baseRadius * 0.65f * opacity);
-
+    const float coreRadius = std::max(1.0f, ringRadius * 0.35f * opacity);
     sf::CircleShape core(coreRadius, 48);
     core.setOrigin({coreRadius, coreRadius});
     core.setPosition(point->screen);
-    core.setFillColor(
-        sf::Color(255, 225, 160, static_cast<std::uint8_t>(180.0f * opacity)));
-
+    core.setFillColor(coreColor);
     window.draw(core);
   }
 }

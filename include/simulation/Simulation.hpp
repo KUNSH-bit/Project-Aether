@@ -5,6 +5,7 @@
 
 #include "physics/CelestialBody.hpp"
 #include "physics/CollisionEvent.hpp"
+#include "simulation/CollisionSettings.hpp"
 
 struct SimulationSnapshot {
   std::vector<CelBody> bodies;
@@ -16,6 +17,7 @@ struct SimulationSnapshot {
   double timeScale;
 
   bool paused;
+  CollisionSettings collisionSettings{};
 };
 
 class Simulation {
@@ -24,6 +26,8 @@ private:
   std::vector<CelBody> initialBodies;
   std::vector<CollisionEvent> collisionEvents;
 
+  std::size_t droppedCollisionIterations = 0;
+
   double elapsedTime = 0.0;
   double timeStep = 0.01;
   double accumulator = 0.0;
@@ -31,6 +35,7 @@ private:
   double timeScale = 1.0;
   bool resolveCollisions();
   unsigned long long sceneRevision = 0;
+  CollisionSettings collisionSettings{};
 
   bool paused = false;
 
@@ -45,6 +50,16 @@ public:
   void addBody(const CelBody &body);
   void step();
   std::size_t update(double frameDelta);
+
+  std::size_t getDroppedCollisionIterations() const {
+    return droppedCollisionIterations;
+  }
+
+  CollisionSettings &getCollisionSettings() { return collisionSettings; }
+  const CollisionSettings &getCollisionSettings() const {
+    return collisionSettings;
+  }
+  void setCollisionSettings(const CollisionSettings &settings);
 
   void pause();
   void resume();

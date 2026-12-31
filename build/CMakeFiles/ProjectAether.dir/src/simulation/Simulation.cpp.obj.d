@@ -184,7 +184,11 @@ CMakeFiles/ProjectAether.dir/src/simulation/Simulation.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.2.0/istream \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/istream.tcc \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CollisionEvent.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/ImpactData.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/CollisionSettings.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/Collision.hpp \
+ C:/msys64/ucrt64/include/c++/16.2.0/optional \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/enable_special_members.h \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/Gravity.hpp \
  C:/msys64/ucrt64/include/c++/16.2.0/utility \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_relops.h \

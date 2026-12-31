@@ -1,13 +1,15 @@
 #pragma once
 
-#include "math/Vec3.hpp"
 #include <string>
 
+#include "math/Vec3.hpp"
+#include "physics/ImpactData.hpp"
 
 struct CollisionEvent {
-  std::string firstBodyName;
-  std::string secondBodyName;
-  Vec3 position;
-  double simulationTime;
-  double combinedMass;
+  std::string bodyAName;
+  std::string bodyBName;
+  Vec3 position{0.0, 0.0, 0.0};
+  double time = 0.0;
+  double mergedMass = 0.0;
+  Physics::ImpactData impact{};
 };

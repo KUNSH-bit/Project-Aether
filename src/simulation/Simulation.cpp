@@ -2,7 +2,7 @@
 #include "physics/Collision.hpp"
 #include "physics/CollisionEvent.hpp"
 #include "physics/Gravity.hpp"
-
+#include "physics/ImpactData.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -10,14 +10,222 @@
 #include <limits>
 #include <stdexcept>
 
+namespace {
+
+Physics::CollisionOutcomeConfig
+makeOutcomeConfig(const CollisionSettings &settings) {
+  Physics::CollisionOutcomeConfig cfg{};
+  cfg.restitution = std::clamp(settings.restitution, 0.0, 1.0);
+  cfg.fragmentSpeedRatio = std::max(0.0, settings.fragmentationThreshold);
+  return cfg;
+}
+
+Physics::CollisionOutcome
+selectOutcome(const CelBody &a, const CelBody &b,
+              const Physics::ImpactData &impact,
+              const CollisionSettings &settings,
+              const Physics::CollisionOutcomeConfig &cfg) {
+  Physics::CollisionOutcome outcome =
+      Physics::determineCollisionOutcome(a, b, impact, cfg);
+
+  switch (settings.responseMode) {
+  case CollisionResponseMode::AlwaysMerge:
+    return Physics::CollisionOutcome::Merge;
+  case CollisionResponseMode::AlwaysBounce:
+    return Physics::CollisionOutcome::Bounce;
+  case CollisionResponseMode::AlwaysFragment:
+    if (cfg.fragmentCount >= 2 &&
+        (a.mass + b.mass) >= cfg.minCombinedMassForFrag) {
+      return Physics::CollisionOutcome::Fragment;
+    }
+    return Physics::CollisionOutcome::Merge;
+  case CollisionResponseMode::Automatic:
+  default:
+    return outcome;
+  }
+}
+
+} // namespace
+
 Simulation::Simulation(double timeStep) { setTimeStep(timeStep); }
 
 void Simulation::addBody(const CelBody &body) { bodies.push_back(body); }
 
+void Simulation::setCollisionSettings(const CollisionSettings &settings) {
+  collisionSettings = settings;
+  collisionSettings.restitution =
+      std::isfinite(settings.restitution)
+          ? std::clamp(settings.restitution, 0.0, 1.0)
+          : 0.65;
+  collisionSettings.fragmentationThreshold =
+      std::isfinite(settings.fragmentationThreshold)
+          ? std::max(0.0, settings.fragmentationThreshold)
+          : 2.50;
+  collisionSettings.maxCollisionIterations =
+      std::clamp(settings.maxCollisionIterations, 1, 64);
+}
+
 void Simulation::simulateOneStep() {
-  Physics::velocityVerletStep(bodies, timeStep);
+  if (!collisionSettings.enabled) {
+    Physics::velocityVerletStep(bodies, timeStep);
+    elapsedTime += timeStep;
+    return;
+  }
+
+  const int maxCollisionIterations =
+      std::clamp(collisionSettings.maxCollisionIterations, 1, 64);
+  const Physics::CollisionOutcomeConfig outcomeConfig =
+      makeOutcomeConfig(collisionSettings);
+  constexpr double MinFraction = 1e-9;
+
+  double remainingDt = timeStep;
+  int iterations = 0;
+  bool anyChange = false;
+
+  while (remainingDt > 0.0 && iterations < maxCollisionIterations) {
+    const std::vector<CelBody> startBodies = bodies;
+
+    std::vector<CelBody> predictedBodies = startBodies;
+    Physics::velocityVerletStep(predictedBodies, remainingDt);
+
+    auto earliest =
+        Physics::findEarliestSweptCollision(startBodies, predictedBodies);
+
+    if (!earliest.has_value() || earliest->fraction > 1.0) {
+      bodies = std::move(predictedBodies);
+      remainingDt = 0.0;
+      break;
+    }
+
+    const double fraction = std::clamp(earliest->fraction, 0.0, 1.0);
+
+    if (fraction <= MinFraction && iterations > 0) {
+      bodies = std::move(predictedBodies);
+      remainingDt = 0.0;
+      break;
+    }
+
+    const double hitDt = remainingDt * fraction;
+    if (hitDt > 0.0) {
+      bodies = startBodies;
+      Physics::velocityVerletStep(bodies, hitDt);
+    }
+
+    const std::size_t a = earliest->bodyA;
+    const std::size_t b = earliest->bodyB;
+    if (a < bodies.size() && b < bodies.size() && a != b) {
+      const Vec3 delta = bodies[b].position - bodies[a].position;
+      const double dist = delta.length();
+      const double minDist = bodies[a].radius + bodies[b].radius;
+      if (dist > minDist && dist > 1e-12) {
+        const Vec3 normal = delta / dist;
+        const double gap = dist - minDist;
+        const double totalMass = bodies[a].mass + bodies[b].mass;
+        const double shareA =
+            (totalMass > 0.0) ? (bodies[b].mass / totalMass) : 0.5;
+        bodies[a].position += normal * (gap * shareA);
+        bodies[b].position -= normal * (gap * (1.0 - shareA));
+      }
+
+      const std::size_t keepIdx = std::min(a, b);
+      const std::size_t dropIdx = std::max(a, b);
+      const CelBody bodyA = bodies[keepIdx];
+      const CelBody bodyB = bodies[dropIdx];
+      const CelBody tentativeMerged = Physics::mergeBodies(bodyA, bodyB);
+      const Physics::ImpactData impact =
+          Physics::calculateImpactAudit(bodyA, bodyB, tentativeMerged, hitDt);
+      const Physics::CollisionOutcome outcome =
+          selectOutcome(bodyA, bodyB, impact, collisionSettings, outcomeConfig);
+
+      const double eventTime = elapsedTime + (timeStep - remainingDt);
+
+      if (outcome == Physics::CollisionOutcome::Bounce) {
+        CelBody bouncedA = bodyA;
+        CelBody bouncedB = bodyB;
+        Physics::resolveBounce(bouncedA, bouncedB, outcomeConfig.restitution);
+
+        Physics::ImpactData bounceAudit = impact;
+        bounceAudit.totalMomentumAfter = bouncedA.mass * bouncedA.velocity +
+                                         bouncedB.mass * bouncedB.velocity;
+        bounceAudit.kineticEnergyAfter =
+            0.5 * bouncedA.mass * bouncedA.velocity.lengthSquared() +
+            0.5 * bouncedB.mass * bouncedB.velocity.lengthSquared();
+        bounceAudit.kineticEnergyDelta =
+            bounceAudit.kineticEnergyAfter - bounceAudit.kineticEnergyBefore;
+
+        bodies[keepIdx] = bouncedA;
+        bodies[dropIdx] = bouncedB;
+
+        collisionEvents.push_back(
+            CollisionEvent{bodyA.name, bodyB.name,
+                           (bouncedA.position + bouncedB.position) * 0.5,
+                           eventTime, bodyA.mass + bodyB.mass, bounceAudit});
+        anyChange = true;
+      } else if (outcome == Physics::CollisionOutcome::Fragment) {
+        const int baseId = getNextBodyId();
+        std::vector<CelBody> fragments =
+            Physics::fragmentBodies(bodyA, bodyB, outcomeConfig, baseId);
+
+        if (!fragments.empty()) {
+          Physics::ImpactData fragAudit = impact;
+          Vec3 fragMomentum{0.0, 0.0, 0.0};
+          double fragKE = 0.0;
+          for (const auto &frag : fragments) {
+            fragMomentum += frag.mass * frag.velocity;
+            fragKE += 0.5 * frag.mass * frag.velocity.lengthSquared();
+          }
+          fragAudit.totalMomentumAfter = fragMomentum;
+          fragAudit.kineticEnergyAfter = fragKE;
+          fragAudit.kineticEnergyDelta = fragKE - fragAudit.kineticEnergyBefore;
+
+          collisionEvents.push_back(
+              CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
+                             eventTime, bodyA.mass + bodyB.mass, fragAudit});
+
+          bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(dropIdx));
+          bodies[keepIdx] = fragments.front();
+          for (std::size_t k = 1; k < fragments.size(); ++k) {
+            bodies.push_back(fragments[k]);
+          }
+          anyChange = true;
+        } else {
+          collisionEvents.push_back(
+              CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
+                             eventTime, tentativeMerged.mass, impact});
+          bodies[keepIdx] = tentativeMerged;
+          bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(dropIdx));
+          anyChange = true;
+        }
+      } else {
+        collisionEvents.push_back(
+            CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
+                           eventTime, tentativeMerged.mass, impact});
+        bodies[keepIdx] = tentativeMerged;
+        bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(dropIdx));
+        anyChange = true;
+      }
+    } else if (resolveCollisions()) {
+      anyChange = true;
+    }
+
+    remainingDt -= hitDt;
+    ++iterations;
+  }
+
+  if (remainingDt > 0.0) {
+    Physics::velocityVerletStep(bodies, remainingDt);
+    if (resolveCollisions()) {
+      anyChange = true;
+    }
+    ++droppedCollisionIterations;
+    remainingDt = 0.0;
+  }
+
+  if (anyChange) {
+    ++sceneRevision;
+  }
+
   elapsedTime += timeStep;
-  resolveCollisions();
 }
 
 int Simulation::getNextBodyId() const {
@@ -63,6 +271,7 @@ void Simulation::reset() {
   // impactFlashes.clear();
 
   elapsedTime = 0.0;
+  droppedCollisionIterations = 0;
   accumulator = 0.0;
   paused = true;
 }
@@ -194,7 +403,7 @@ void Simulation::setTimeScale(double scale) {
 
 SimulationSnapshot Simulation::createSnapshot() const {
   return {bodies,      elapsedTime, timeStep, accumulator,
-          droppedTime, timeScale,   paused};
+          droppedTime, timeScale,   paused,   collisionSettings};
 }
 
 void Simulation::restoreSnapshot(const SimulationSnapshot &snapshot) {
@@ -216,13 +425,20 @@ void Simulation::restoreSnapshot(const SimulationSnapshot &snapshot) {
   timeScale = snapshot.timeScale;
 
   paused = snapshot.paused;
+  setCollisionSettings(snapshot.collisionSettings);
 }
 
 bool Simulation::resolveCollisions() {
+  if (!collisionSettings.enabled) {
+    return false;
+  }
+
   bool changed = false;
+  const Physics::CollisionOutcomeConfig outcomeConfig =
+      makeOutcomeConfig(collisionSettings);
 
   for (std::size_t i = 0; i < bodies.size();) {
-    bool mergedAny = false;
+    bool restarted = false;
 
     for (std::size_t j = i + 1; j < bodies.size();) {
       if (!Physics::bodiesTouch(bodies[i], bodies[j])) {
@@ -230,19 +446,89 @@ bool Simulation::resolveCollisions() {
         continue;
       }
 
-      auto merged = Physics::mergeBodies(bodies[i], bodies[j]);
+      const CelBody bodyA = bodies[i];
+      const CelBody bodyB = bodies[j];
+      const CelBody tentativeMerged = Physics::mergeBodies(bodyA, bodyB);
+      const Physics::ImpactData impact =
+          Physics::calculateImpactAudit(bodyA, bodyB, tentativeMerged, 0.0);
+      const Physics::CollisionOutcome outcome =
+          selectOutcome(bodyA, bodyB, impact, collisionSettings, outcomeConfig);
 
-      collisionEvents.push_back(CollisionEvent{bodies[i].name, bodies[j].name,
-                                               merged.position, elapsedTime,
-                                               merged.mass});
+      if (outcome == Physics::CollisionOutcome::Bounce) {
+        CelBody bouncedA = bodyA;
+        CelBody bouncedB = bodyB;
+        Physics::resolveBounce(bouncedA, bouncedB, outcomeConfig.restitution);
 
-      bodies[i] = merged;
+        Physics::ImpactData bounceAudit = impact;
+        bounceAudit.totalMomentumAfter = bouncedA.mass * bouncedA.velocity +
+                                         bouncedB.mass * bouncedB.velocity;
+        bounceAudit.kineticEnergyAfter =
+            0.5 * bouncedA.mass * bouncedA.velocity.lengthSquared() +
+            0.5 * bouncedB.mass * bouncedB.velocity.lengthSquared();
+        bounceAudit.kineticEnergyDelta =
+            bounceAudit.kineticEnergyAfter - bounceAudit.kineticEnergyBefore;
+
+        bodies[i] = bouncedA;
+        bodies[j] = bouncedB;
+
+        collisionEvents.push_back(
+            CollisionEvent{bodyA.name, bodyB.name,
+                           (bouncedA.position + bouncedB.position) * 0.5,
+                           elapsedTime, bodyA.mass + bodyB.mass, bounceAudit});
+
+        changed = true;
+        ++j;
+        continue;
+      }
+
+      if (outcome == Physics::CollisionOutcome::Fragment) {
+        const int baseId = getNextBodyId();
+        std::vector<CelBody> fragments =
+            Physics::fragmentBodies(bodyA, bodyB, outcomeConfig, baseId);
+
+        if (!fragments.empty()) {
+          Physics::ImpactData fragAudit = impact;
+          Vec3 fragMomentum{0.0, 0.0, 0.0};
+          double fragKE = 0.0;
+          for (const auto &frag : fragments) {
+            fragMomentum += frag.mass * frag.velocity;
+            fragKE += 0.5 * frag.mass * frag.velocity.lengthSquared();
+          }
+          fragAudit.totalMomentumAfter = fragMomentum;
+          fragAudit.kineticEnergyAfter = fragKE;
+          fragAudit.kineticEnergyDelta = fragKE - fragAudit.kineticEnergyBefore;
+
+          collisionEvents.push_back(
+              CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
+                             elapsedTime, bodyA.mass + bodyB.mass, fragAudit});
+
+          const std::size_t firstIdx = std::min(i, j);
+          const std::size_t secondIdx = std::max(i, j);
+          bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(secondIdx));
+          bodies[firstIdx] = fragments.front();
+          for (std::size_t k = 1; k < fragments.size(); ++k) {
+            bodies.push_back(fragments[k]);
+          }
+
+          changed = true;
+          i = 0;
+          restarted = true;
+          break;
+        }
+      }
+
+      collisionEvents.push_back(
+          CollisionEvent{bodyA.name, bodyB.name, tentativeMerged.position,
+                         elapsedTime, tentativeMerged.mass, impact});
+
+      bodies[i] = tentativeMerged;
       bodies.erase(bodies.begin() + static_cast<std::ptrdiff_t>(j));
       changed = true;
-      mergedAny = true;
+      restarted = true;
+      break;
     }
 
-    if (!mergedAny) {
+    if (!restarted) {
       ++i;
     }
   }

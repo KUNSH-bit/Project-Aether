@@ -349,10 +349,13 @@ CMakeFiles/ProjectAether.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.2.0/iostream \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Camera3D.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/ImpactFlash.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/Collision.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/ImpactData.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Mesh.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/Shader.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/rendering/SimulatorUI.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/SceneFactory.hpp \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CelestialBody.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/Simulation.hpp \
- C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CollisionEvent.hpp
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CollisionEvent.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/CollisionSettings.hpp

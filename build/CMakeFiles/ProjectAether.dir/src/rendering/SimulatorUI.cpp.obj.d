@@ -186,6 +186,8 @@ CMakeFiles/ProjectAether.dir/src/rendering/SimulatorUI.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/istream.tcc \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/Simulation.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/CollisionEvent.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/physics/ImpactData.hpp \
+ C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/include/simulation/CollisionSettings.hpp \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/imgui/imgui.h \
  C:/Users/KUNSHA~1/DOWNLO~1/C__COD~1/PROJEC~1/external/IMGUI-~1/imconfig-SFML.h \
  C:/msys64/ucrt64/include/SFML/Graphics/Color.hpp \
