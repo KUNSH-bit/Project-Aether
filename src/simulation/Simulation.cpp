@@ -16,8 +16,8 @@ void Simulation::addBody(const CelBody &body) { bodies.push_back(body); }
 
 void Simulation::simulateOneStep() {
   Physics::velocityVerletStep(bodies, timeStep);
-  resolveCollisions();
   elapsedTime += timeStep;
+  resolveCollisions();
 }
 
 int Simulation::getNextBodyId() const {
@@ -71,8 +71,7 @@ void Simulation::stepOnce() {
   if (!paused)
     return;
 
-  Physics::velocityVerletStep(bodies, timeStep);
-  elapsedTime += timeStep;
+  simulateOneStep();
 }
 
 void Simulation::step() {
